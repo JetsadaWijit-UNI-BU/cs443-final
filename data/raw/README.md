@@ -11,8 +11,8 @@ Thailand domestic tourism statistics by province and month, January 2019 to Febr
 | `2019_2023_domestic_tourism_v1.csv` / `.parquet` | `thailand_domestic_tourism_2019_2023` | Revenue variables mislabelled as `net_profit_*`, in million baht |
 | `2019_2023_domestic_tourism_v2.csv` / `.parquet` | `thailand_domestic_tourism_2019_2023_ver2` | **Preferred.** Revenue as `revenue_*` in baht |
 
-* Source URL: TODO (Kaggle dataset page)
-* License: TODO
+* Source URL: TODO (Kaggle dataset page, "Thailand Domestic Tourism Statistics")
+* License: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/ . Attribution is required and changes must be indicated; all changes are made in code under `src/`, the raw files here are unmodified.
 * Downloaded: 2026-11-29
 
 ## mots/
