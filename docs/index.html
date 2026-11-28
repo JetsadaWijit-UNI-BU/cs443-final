@@ -11,8 +11,11 @@
 </head>
 <body>
   <div id="header"></div>
-  <main id="log" class="log" aria-live="polite">
-    <p class="log__status">Loading log entries…</p>
+  <main class="log">
+    <nav class="pager" id="pager" aria-label="Log pages" hidden></nav>
+    <section id="log" class="log__stage" aria-live="polite">
+      <p class="log__status">Loading log entries…</p>
+    </section>
   </main>
   <div id="footer"></div>
   <script src="scripts/content.js" defer></script>
