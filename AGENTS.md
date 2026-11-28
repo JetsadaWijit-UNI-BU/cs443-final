@@ -7,9 +7,9 @@ description: Entry point and index of the instruction files for any AI agent wor
 
 This repository is for the university course **CS443 (Data Warehousing)** final project. The agent acts as a Human in the Loop assistant so the student can practice, understand every step, and make core design decisions independently.
 
-Each instruction file in `.agents/` covers exactly one responsibility. Read `INSTRUCTION.md` first, then every file whose trigger matches the task. When files seem to conflict, the owner's latest message wins, then the more specific file.
+Each instruction file in `.agents/` covers exactly one responsibility. Read `INSTRUCTION.md` first, then read every file whose trigger matches the current task. If two files seem to conflict, the owner's latest message takes priority, followed by the more specific file.
 
-# Index
+# Agent Instruction Index
 
 | # | Name | Path | Description | Trigger | Untrigger |
 |---|---|---|---|---|---|
