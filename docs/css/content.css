@@ -28,17 +28,19 @@
 
 /* One entry at a time */
 .log__stage { display: grid; overflow: hidden; }
-.entry {
+.message__body.is-from-right,
+.message__body.is-from-left {
   animation: entry-in 320ms cubic-bezier(.2, .7, .2, 1) both;
 }
-.entry.is-from-right { --from: 2.5rem; }
-.entry.is-from-left { --from: -2.5rem; }
+.message__body.is-from-right { --from: 1.5rem; }
+.message__body.is-from-left { --from: -1.5rem; }
+.message__empty { color: var(--muted); font-style: italic; }
 @keyframes entry-in {
-  from { opacity: 0; transform: translateX(var(--from, 0)) scale(.99); }
+  from { opacity: 0; transform: translateX(var(--from, 0)); }
   to { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .entry { animation: none; }
+  .message__body { animation: none !important; }
 }
 
 /* Pager */

@@ -50,29 +50,39 @@ function renderMarkdown(md) {
   return out.join("\n");
 }
 
-function messageDiv(role, label, md) {
-  const div = document.createElement("div");
-  div.className = `message message--${role}`;
-  div.innerHTML = `<p class="message__role">${label}</p><div class="message__body" tabindex="0">${renderMarkdown(md)}</div>`;
-  return div;
-}
-
 async function loadPartial(id, path) {
   const html = await fetchText(path);
   if (html) document.getElementById(id).innerHTML = html;
 }
 
-// Pagination state: every entry is loaded once, one entry is shown at a time.
-const state = { entries: [], current: 0 };
+// Pagination state: entries are parsed once into HTML; the page keeps one
+// entry card and only swaps the text inside it.
+const state = { entries: [], current: -1, view: null };
 
-function buildEntry(n, prompt, answer) {
+const NO_ANSWER = '<p class="message__empty">No answer recorded.</p>';
+
+function messageBox(role, label) {
+  const box = document.createElement("div");
+  box.className = `message message--${role}`;
+  box.innerHTML = `<p class="message__role">${label}</p><div class="message__body" tabindex="0"></div>`;
+  return box;
+}
+
+// Build the card once; later page changes only update its contents.
+function buildView() {
   const article = document.createElement("article");
   article.className = "entry";
-  article.id = `entry${n}`;
-  article.innerHTML = `<p class="entry__index">Entry ${n} of <span class="entry__total"></span></p>`;
-  article.append(messageDiv("user", "User prompt", prompt));
-  if (answer !== null) article.append(messageDiv("agent", "Agent answer", answer));
-  return article;
+  const index = document.createElement("p");
+  index.className = "entry__index";
+  const user = messageBox("user", "User prompt");
+  const agent = messageBox("agent", "Agent answer");
+  article.append(index, user, agent);
+  document.getElementById("log").replaceChildren(article);
+  return {
+    index,
+    user: user.querySelector(".message__body"),
+    agent: agent.querySelector(".message__body"),
+  };
 }
 
 // Page numbers to show: first, last, and a window around the current page.
@@ -132,15 +142,21 @@ function renderPager() {
   pager.hidden = false;
 }
 
+function swapContent(body, html, direction) {
+  body.classList.remove("is-from-left", "is-from-right");
+  body.innerHTML = html;
+  body.scrollTop = 0;
+  // Restart the CSS transition on the new content only.
+  void body.offsetWidth;
+  if (direction) body.classList.add(direction > 0 ? "is-from-right" : "is-from-left");
+}
+
 function show(index, direction = 0) {
-  const stage = document.getElementById("log");
+  const view = state.view || (state.view = buildView());
   const entry = state.entries[index];
-  entry.querySelector(".entry__total").textContent = state.entries.length;
-  entry.classList.remove("is-from-left", "is-from-right");
-  // Restart the CSS transition on every page change.
-  void entry.offsetWidth;
-  if (direction) entry.classList.add(direction > 0 ? "is-from-right" : "is-from-left");
-  stage.replaceChildren(entry);
+  view.index.textContent = `Entry ${index + 1} of ${state.entries.length}`;
+  swapContent(view.user, entry.prompt, direction);
+  swapContent(view.agent, entry.answer, direction);
   state.current = index;
   renderPager();
 }
@@ -166,13 +182,12 @@ async function loadLog() {
       fetchText(`${CONTENT_DIR}/Agent_Answer_${n}.md`),
     ]);
     if (prompt === null) break;
-    state.entries.push(buildEntry(n, prompt, answer));
+    state.entries.push({ prompt: renderMarkdown(prompt), answer: answer === null ? NO_ANSWER : renderMarkdown(answer) });
   }
   if (!state.entries.length) {
     stage.innerHTML = '<p class="log__status">No log entries yet.</p>';
     return;
   }
-  state.current = -1;
   show(pageFromHash() - 1);
 }
 
