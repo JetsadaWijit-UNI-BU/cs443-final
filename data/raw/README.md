@@ -44,3 +44,24 @@ Ministry of Tourism and Sports (MOTS), https://www.mots.go.th, tourism statistic
 * MOTS uses Buddhist Era years and Thai month names in sheet names; revenue is in million baht.
 * Kaggle English province names have trailing spaces; a few negative and many zero values (mostly during COVID 19).
 * Region grouping differs between Kaggle and MOTS.
+
+## holidays/
+
+| File | Content |
+|---|---|
+| `2019_2026_thai_public_holidays.json` | Thai public holidays 2019 to 2026 (213 records), produced by `python -m src.extract.fetch_holidays` |
+
+* Source: python `holidays` package, https://github.com/vacanza/holidays (official Thai calendar, including lunar holidays and substitution days)
+* License: MIT
+* Note: includes some observances that are not days off, such as National Children's Day; handled in cleaning.
+
+## openmeteo/
+
+| File | Content |
+|---|---|
+| `province_coordinates.json` | Coordinates of each province from the Open Meteo Geocoding API |
+| `2019_2026_daily_weather.json` | Daily temperature and rainfall per province, 2019-01-01 to 2026-10-31 |
+
+* Produced by `python -m src.extract.fetch_weather` (needs internet access to open-meteo.com)
+* Source: Open Meteo, https://open-meteo.com/en/docs/historical-weather-api
+* License: CC BY 4.0
