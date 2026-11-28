@@ -1,0 +1,9 @@
+.site-header {
+  background: linear-gradient(135deg, var(--accent-soft), transparent 70%);
+  border-bottom: 1px solid var(--border);
+  padding-block: clamp(2rem, 6vw, 3.5rem);
+}
+.site-header__inner { width: min(100% - 2 * var(--space), var(--max)); margin-inline: auto; }
+.site-header__eyebrow { margin: 0; color: var(--accent); font-weight: 600; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; }
+.site-header__title { margin: .25rem 0 .5rem; font-size: clamp(1.75rem, 5vw, 2.75rem); line-height: 1.15; }
+.site-header__lead { margin: 0; color: var(--muted); max-width: 46ch; }
