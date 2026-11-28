@@ -1,0 +1,10 @@
+---
+name: Docs Web View
+description: Files and style rules for the docs site that renders the prompt and answer log
+---
+
+# Docs Web View
+
+* Maintain `docs/index.html`, `docs/css/main.css`, `docs/css/content.css`, `docs/css/header.css`, `docs/css/footer.css`, `docs/scripts/content.js`, `docs/partials/header.html` and `docs/partials/footer.html`.
+* In `docs/index.html`, render the user prompt and the agent answer inside separate `<div>` elements without duplicating content. `content.js` discovers log files by index.
+* Use modern CSS (custom properties, dark mode) and keep the layout responsive with no horizontal scroll on phones.

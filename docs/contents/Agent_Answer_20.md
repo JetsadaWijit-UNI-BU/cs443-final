@@ -1,0 +1,3 @@
+# Agent Answer 20
+
+Created branch `docs/agent-instructions` and split all rules into ten single responsibility files under `.agents/`: human in the loop, language, naming, prompt logging, docs web view, branching, commits, pull requests, project layout and project state. `CONVENTIONS.md` and `HANDOFF.md` were removed; their content now lives in `branching.md`, `commits.md`, `pull_requests.md`, `language.md`, `project_layout.md` and `project_state.md`. `AGENTS.md` is now an entry point with an index table giving each file's number, name, path, description, trigger condition and untrigger condition. Merged into `master` with a squash merge as requested.
