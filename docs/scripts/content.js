@@ -53,7 +53,7 @@ function renderMarkdown(md) {
 function messageDiv(role, label, md) {
   const div = document.createElement("div");
   div.className = `message message--${role}`;
-  div.innerHTML = `<p class="message__role">${label}</p>${renderMarkdown(md)}`;
+  div.innerHTML = `<p class="message__role">${label}</p><div class="message__body" tabindex="0">${renderMarkdown(md)}</div>`;
   return div;
 }
 

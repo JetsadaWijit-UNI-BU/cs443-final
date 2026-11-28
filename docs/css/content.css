@@ -89,3 +89,27 @@
   .pager__pages { order: 3; width: 100%; justify-content: center; }
   .pager__jump { order: 4; width: 100%; justify-content: center; }
 }
+
+/* Fixed size panels: both boxes keep the same height on every entry, long content scrolls inside */
+.entry { --panel-height: clamp(14rem, 60dvh, 36rem); }
+.message {
+  height: var(--panel-height);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.message__role { flex: none; }
+.message__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  padding-right: .35rem;
+}
+.message__body::-webkit-scrollbar { width: 8px; }
+.message__body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+@media (max-width: 55.99rem) {
+  .entry { --panel-height: clamp(12rem, 38dvh, 24rem); }
+}
