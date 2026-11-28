@@ -43,20 +43,43 @@
   .message__body { animation: none !important; }
 }
 
-/* Pager */
+/* Pager: number field on top, Previous and Next below */
 .pager {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: .5rem;
+  display: grid;
+  justify-items: center;
+  gap: .75rem;
 }
 .pager[hidden] { display: none; }
-.pager__pages { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+.pager__number {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.pager__number input {
+  width: 5rem;
+  min-height: 2.75rem;
+  padding: .3rem .6rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.1rem;
+  text-align: center;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.pager__number input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.pager__nav { display: flex; gap: .5rem; }
 .pager__btn {
-  min-width: 2.5rem;
-  min-height: 2.5rem;
-  padding: .4rem .8rem;
+  min-width: 8rem;
+  min-height: 2.75rem;
+  padding: .4rem 1rem;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface);
@@ -70,26 +93,13 @@
 .pager__btn:active:not(:disabled) { transform: scale(.96); }
 .pager__btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .pager__btn:disabled { opacity: .4; cursor: not-allowed; }
-.pager__btn.is-current { background: var(--accent); border-color: var(--accent); color: var(--bg); }
-.pager__gap { color: var(--muted); padding-inline: .2rem; }
-.pager__jump { display: flex; align-items: center; gap: .4rem; color: var(--muted); font-size: .9rem; }
-.pager__jump label { display: flex; align-items: center; gap: .4rem; }
-.pager__jump input {
-  width: 4.5rem;
-  min-height: 2.5rem;
-  padding: .3rem .6rem;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface);
-  color: var(--text);
-  font: inherit;
-  text-align: center;
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
 }
 @media (max-width: 34rem) {
-  .pager > .pager__btn:first-child,
-  .pager > .pager__btn:nth-child(3) { flex: 1; }
-  .pager__pages { order: 3; width: 100%; justify-content: center; }
-  .pager__jump { order: 4; width: 100%; justify-content: center; }
+  .pager__nav { width: 100%; }
+  .pager__btn { flex: 1; min-width: 0; }
 }
 
 /* Fixed size panels: both boxes keep the same height on every entry, long content scrolls inside */

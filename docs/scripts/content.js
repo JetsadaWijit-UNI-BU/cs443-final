@@ -57,7 +57,7 @@ async function loadPartial(id, path) {
 
 // Pagination state: entries are parsed once into HTML; the page keeps one
 // entry card and only swaps the text inside it.
-const state = { entries: [], current: -1, view: null };
+const state = { entries: [], current: -1, view: null, pager: null };
 
 const NO_ANSWER = '<p class="message__empty">No answer recorded.</p>';
 
@@ -85,61 +85,49 @@ function buildView() {
   };
 }
 
-// Page numbers to show: first, last, and a window around the current page.
-function pageWindow(current, total) {
-  const pages = new Set([1, total, current - 1, current, current + 1]);
-  const list = [...pages].filter((p) => p >= 1 && p <= total).sort((a, b) => a - b);
-  const out = [];
-  list.forEach((p, i) => {
-    if (i && p - list[i - 1] > 1) out.push("gap");
-    out.push(p);
+// Pager: a page number field on top and Previous / Next below. It is built
+// once; page changes only update its values.
+function buildPager() {
+  const pager = document.getElementById("pager");
+  pager.innerHTML = `
+    <label class="pager__number">
+      <span class="visually-hidden">Entry number</span>
+      <input type="number" min="1" inputmode="numeric">
+      <span class="pager__total"></span>
+    </label>
+    <div class="pager__nav">
+      <button type="button" class="pager__btn" data-step="-1" aria-label="Previous entry">‹ Previous</button>
+      <button type="button" class="pager__btn" data-step="1" aria-label="Next entry">Next ›</button>
+    </div>`;
+  const input = pager.querySelector("input");
+  // Jump as soon as a valid number is typed; no Go button needed.
+  input.addEventListener("input", () => {
+    const value = Number(input.value);
+    if (Number.isInteger(value) && value >= 1 && value <= state.entries.length) goTo(value);
   });
-  return out;
-}
-
-function button(label, page, { current = false, disabled = false, aria } = {}) {
-  const b = document.createElement("button");
-  b.type = "button";
-  b.className = "pager__btn" + (current ? " is-current" : "");
-  b.textContent = label;
-  b.disabled = disabled;
-  if (aria) b.setAttribute("aria-label", aria);
-  if (current) b.setAttribute("aria-current", "page");
-  b.addEventListener("click", () => goTo(page));
-  return b;
+  // Restore the current number if the field is left empty or out of range.
+  input.addEventListener("blur", () => { input.value = state.current + 1; });
+  pager.querySelectorAll("[data-step]").forEach((btn) =>
+    btn.addEventListener("click", () => goTo(state.current + 1 + Number(btn.dataset.step))));
+  pager.hidden = false;
+  return {
+    input,
+    total: pager.querySelector(".pager__total"),
+    prev: pager.querySelector('[data-step="-1"]'),
+    next: pager.querySelector('[data-step="1"]'),
+  };
 }
 
 function renderPager() {
-  const pager = document.getElementById("pager");
+  const pager = state.pager || (state.pager = buildPager());
   const total = state.entries.length;
   const page = state.current + 1;
-  const pages = document.createElement("div");
-  pages.className = "pager__pages";
-  for (const p of pageWindow(page, total)) {
-    if (p === "gap") {
-      const gap = document.createElement("span");
-      gap.className = "pager__gap";
-      gap.textContent = "…";
-      pages.append(gap);
-    } else {
-      pages.append(button(String(p), p, { current: p === page, aria: `Entry ${p}` }));
-    }
-  }
-  const jump = document.createElement("form");
-  jump.className = "pager__jump";
-  jump.innerHTML = `<label>Go to <input type="number" min="1" max="${total}" value="${page}" inputmode="numeric" aria-label="Entry number"> of ${total}</label><button type="submit" class="pager__btn">Go</button>`;
-  jump.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const value = Number(jump.querySelector("input").value);
-    if (Number.isInteger(value)) goTo(Math.min(Math.max(value, 1), total));
-  });
-  pager.replaceChildren(
-    button("‹ Previous", page - 1, { disabled: page === 1, aria: "Previous entry" }),
-    pages,
-    button("Next ›", page + 1, { disabled: page === total, aria: "Next entry" }),
-    jump,
-  );
-  pager.hidden = false;
+  pager.input.max = total;
+  // Do not overwrite what the user is typing.
+  if (document.activeElement !== pager.input) pager.input.value = page;
+  pager.total.textContent = `/ ${total}`;
+  pager.prev.disabled = page === 1;
+  pager.next.disabled = page === total;
 }
 
 function swapContent(body, html, direction) {
@@ -166,7 +154,6 @@ function goTo(page, { updateHash = true } = {}) {
   if (index < 0 || index >= state.entries.length || index === state.current) return;
   show(index, Math.sign(index - state.current));
   if (updateHash) history.replaceState(null, "", `#${page}`);
-  document.getElementById("pager").scrollIntoView({ block: "nearest", behavior: "smooth" });
 }
 
 function pageFromHash() {

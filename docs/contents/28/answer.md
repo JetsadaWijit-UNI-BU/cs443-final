@@ -1,0 +1,3 @@
+# Agent Answer 28
+
+On branch `style/log-pager`, the pager is now two rows: an entry number field with the total (`6 / 27`) on top, and Previous and Next buttons below. Typing a valid number jumps to that entry immediately; an empty or out of range value is reset to the current entry when the field loses focus. The numbered page buttons and the Go button were removed. Like the entry card, the pager is built once and only its values update. Tested in Chromium at 1280px and 390px: typing 15 opens entry 15, 99 is rejected, Previous is disabled on entry 1, no console errors and no horizontal scroll. Merged into `master` with a squash merge.
