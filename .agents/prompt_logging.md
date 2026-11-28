@@ -10,3 +10,12 @@ description: How every owner prompt and agent answer is recorded as the AI usage
 * Logs are written in English (translate Thai chat when needed) and record decisions the owner made on decision cards.
 * Commit every log file. A log entry ships in the same commit or pull request as the work it describes.
 * This log is the AI Usage Log required in the report appendix.
+* Folder layout example:
+
+  ```
+  docs/contents/
+    1/prompt.md
+    1/answer.md
+    2/prompt.md
+    2/answer.md
+  ```

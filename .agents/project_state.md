@@ -5,7 +5,7 @@ description: Decisions made so far and the next step, so a new session can conti
 
 # Project State
 
-Read the full log in `docs/contents/` for detail. Update this file whenever a decision is made.
+Read the full log in `docs/contents/{n}/` for detail. Update this file whenever a decision is made.
 
 ## Decisions
 

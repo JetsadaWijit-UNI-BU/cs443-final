@@ -1,6 +1,6 @@
 // Loads header/footer partials and every contents/{n}/prompt.md and answer.md pair,
 // then shows one pair at a time with numbered pagination.
-// Pairs are read from docs/contents until the next index is missing.
+// Folders docs/contents/1, 2, 3, ... are read until the next one is missing.
 const CONTENT_DIR = "contents";
 
 async function fetchText(path) {
