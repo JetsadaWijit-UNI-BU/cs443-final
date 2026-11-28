@@ -1,0 +1,21 @@
+﻿product_code,product_name_th,product_name_en,category,subcategory,unit_price,unit_cost,launch_date,is_active
+P001,เอสเพรสโซ่,Espresso,Coffee,Hot Coffee,55,15,2024-01-01,Y
+P002,อเมริกาโน่เย็น,Iced Americano,Coffee,Iced Coffee,65,17,2024-01-01,Y
+P003,ลาเต้เย็น,Iced Latte,Coffee,Iced Coffee,75,22,2024-01-01,Y
+P004,คาปูชิโน่ร้อน,Hot Cappuccino,Coffee,Hot Coffee,70,20,2024-01-01,Y
+P005,มอคค่าเย็น,Iced Mocha,Coffee,Iced Coffee,80,25,2024-01-01,Y
+P006,คาราเมลมัคคิอาโต้,Caramel Macchiato,Coffee,Iced Coffee,85,27,2024-01-01,Y
+P007,ชาไทยเย็น,Thai Iced Tea,Tea,Iced Tea,60,15,2024-01-01,Y
+P008,ชาเขียวมัทฉะลาเต้,Matcha Latte,Tea,Iced Tea,80,28,2024-01-01,Y
+P009,ชามะนาว,Lemon Tea,Tea,Iced Tea,55,12,2024-01-01,Y
+P010,ชาอู่หลงร้อน,Hot Oolong,Tea,Hot Tea,50,10,2024-01-01,Y
+P011,โกโก้เย็น,Iced Cocoa,Non-Coffee,Chocolate,65,18,2024-01-01,Y
+P012,นมสดคาราเมล,Caramel Milk,Non-Coffee,Milk,60,16,2024-01-01,Y
+P013,สมูทตี้มะม่วง,Mango Smoothie,Non-Coffee,Smoothie,85,30,2025-03-01,Y
+P014,ครัวซองต์เนยสด,Butter Croissant,Bakery,Pastry,65,25,2024-01-01,Y
+P015,บราวนี่,Brownie,Bakery,Cake,75,28,2024-01-01,Y
+P016,ชีสเค้กหน้าไหม้,Basque Cheesecake,Bakery,Cake,120,45,2025-05-01,Y
+P017,แซนด์วิชแฮมชีส,Ham Cheese Sandwich,Bakery,Savory,95,40,2024-01-01,Y
+P018,เมล็ดกาแฟคั่วกลาง 250g,Medium Roast Beans 250g,Merchandise,Coffee Beans,350,180,2024-01-01,Y
+P019,แก้วเก็บความเย็น,Tumbler,Merchandise,Accessories,450,200,2024-01-01,Y
+P020,ดริปแบ็ก 10 ซอง,Drip Bag x10,Merchandise,Coffee Beans,250,110,2024-01-01,Y

@@ -1,0 +1,5 @@
+﻿branch_code,branch_name_th,branch_name_en,province,region,location_type,open_date,seats
+BR01,สาขาสยาม,Siam,กรุงเทพมหานคร,Central,Mall,2022-03-15,80
+BR02,สาขารังสิต,Rangsit,ปทุมธานี,Central,University,2023-06-01,60
+BR03,สาขานิมมาน,Nimman,เชียงใหม่,North,Street,2024-02-10,45
+ONL,ออนไลน์,Online,-,Online,Online,2023-01-01,0
