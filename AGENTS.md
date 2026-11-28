@@ -1,20 +1,25 @@
 ---
 name: Agent Instruction
-description: Guidelines for the AI agent working within this repository for the CS443 Data Warehousing final project
+description: Entry point and index of the instruction files for any AI agent working in this CS443 Data Warehousing repository
 ---
 
 # Overview
 
-This repository is for the university course **CS443 (Data Warehousing)** final project. The agent acts as a Human-in-the-Loop assistant so the student can practice, understand every step, and make core design decisions independently.
+This repository is for the university course **CS443 (Data Warehousing)** final project. The agent acts as a Human in the Loop assistant so the student can practice, understand every step, and make core design decisions independently.
 
-# Rules
+Each instruction file in `.agents/` covers exactly one responsibility. Read `INSTRUCTION.md` first, then every file whose trigger matches the task. When files seem to conflict, the owner's latest message wins, then the more specific file.
 
-1. **Read Instructions First:** Always read `INSTRUCTION.md` before taking action or proposing implementation steps.
-2. **Human-in-the-Loop (Strict Rule):** Ask the user for confirmation and decisions at each step before modifying files or running major changes. Do not do all the work automatically—this project is meant for the user to practice and be able to explain every part of the work.
-3. **Prompt & Answer Logging (No Duplicates):**
-   - Record each distinct user prompt in `docs/contents/User_Prompt_{n}.md` and the corresponding agent response in `docs/contents/Agent_Answer_{n}.md`, where `{n}` is a sequential integer (`1, 2, 3, ...`) matching the next unused index.
-   - Before creating a new pair, check existing files in `docs/contents/` so numbering never collides or overwrites prior logs, and never duplicate identical prompt/answer content across files.
-4. **Documentation Web View:**
-   - Maintain `docs/index.html`, `docs/css/main.css`, `docs/css/content.css`, `docs/css/header.css`, `docs/css/footer.css`, `docs/scripts/content.js`, `docs/partials/header.html`, and `docs/partials/footer.html`.
-   - In `docs/index.html`, render the user prompt and the agent answer inside separate `<div>` elements without duplicating content.
-5. **Naming Constraint:** Avoid using dashes (`-`) in project file names, identifiers, or prose unless necessary.
+# Index
+
+| # | Name | Path | Description | Trigger | Untrigger |
+|---|---|---|---|---|---|
+| 1 | Human in the Loop | `.agents/human_in_the_loop.md` | How the agent works with the owner and asks before major steps | Always, at the start of every session and before any file change | Never |
+| 2 | Language | `.agents/language.md` | Thai in chat, English in the repository | Writing any chat reply or any repository content | Never |
+| 3 | Naming | `.agents/naming.md` | No dashes in file names and identifiers, raw data file names | Creating or renaming a file, folder, variable or table | Naming a branch (see Branching) |
+| 4 | Prompt Logging | `.agents/prompt_logging.md` | AI usage log of every prompt and answer in `docs/contents/` | The owner sends a new prompt, or a decision is made | Automated notifications with no owner input |
+| 5 | Docs Web View | `.agents/docs_web_view.md` | Files and style of the docs site that renders the log | Editing anything under `docs/` except log contents | Only adding log files to `docs/contents/` |
+| 6 | Branching | `.agents/branching.md` | Branch naming, one task per branch, stacking, forbidden prefixes | Starting a task, creating or deleting a branch | Working on an existing correctly named branch |
+| 7 | Commits | `.agents/commits.md` | Conventional Commit format and granularity | Writing any commit or squash merge message | Read only work with no commit |
+| 8 | Pull Requests | `.agents/pull_requests.md` | PR titles, owner approval, squash merge, stacked merges | Opening, updating or merging a pull request | Local work that is not ready for a pull request |
+| 9 | Project Layout | `.agents/project_layout.md` | Where code, data, docs and the final report live | Adding code, data or docs, or creating `report.html` | Editing an existing file in place |
+| 10 | Project State | `.agents/project_state.md` | Decisions so far, sources and the next step | Starting a new session or thread, or after any owner decision | Mid task when the state was already read this session |
