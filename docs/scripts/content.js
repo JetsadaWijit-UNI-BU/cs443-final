@@ -59,6 +59,8 @@ async function loadPartial(id, path) {
 // entry card and only swaps the text inside it.
 const state = { entries: [], current: -1, view: null, pager: null };
 
+const TYPE_DELAY_MS = 600;
+
 const NO_ANSWER = '<p class="message__empty">No answer recorded.</p>';
 
 function messageBox(role, label) {
@@ -100,13 +102,22 @@ function buildPager() {
       <button type="button" class="pager__btn" data-step="1" aria-label="Next entry">Next ›</button>
     </div>`;
   const input = pager.querySelector("input");
-  // Jump as soon as a valid number is typed; no Go button needed.
-  input.addEventListener("input", () => {
+  // Jump once the number is complete: after a short pause in typing, or at
+  // once on Enter. Jumping on every keystroke would open page 1 on the way to
+  // 12, or page 9 when 99 is out of range.
+  let timer;
+  const commit = () => {
+    clearTimeout(timer);
     const value = Number(input.value);
-    if (Number.isInteger(value) && value >= 1 && value <= state.entries.length) goTo(value);
+    if (input.value !== "" && Number.isInteger(value) && value >= 1 && value <= state.entries.length) goTo(value);
+  };
+  input.addEventListener("input", () => {
+    clearTimeout(timer);
+    timer = setTimeout(commit, TYPE_DELAY_MS);
   });
+  input.addEventListener("keydown", (e) => { if (e.key === "Enter") commit(); });
   // Restore the current number if the field is left empty or out of range.
-  input.addEventListener("blur", () => { input.value = state.current + 1; });
+  input.addEventListener("blur", () => { clearTimeout(timer); input.value = state.current + 1; });
   pager.querySelectorAll("[data-step]").forEach((btn) =>
     btn.addEventListener("click", () => goTo(state.current + 1 + Number(btn.dataset.step))));
   pager.hidden = false;
@@ -175,7 +186,10 @@ async function loadLog() {
     stage.innerHTML = '<p class="log__status">No log entries yet.</p>';
     return;
   }
-  show(pageFromHash() - 1);
+  const page = pageFromHash();
+  show(page - 1);
+  // Replace an invalid or out of range hash (#abc, #999) with the page shown.
+  if (location.hash !== `#${page}`) history.replaceState(null, "", `#${page}`);
 }
 
 document.addEventListener("keydown", (e) => {
@@ -183,7 +197,11 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowLeft") goTo(state.current);
   if (e.key === "ArrowRight") goTo(state.current + 2);
 });
-window.addEventListener("hashchange", () => goTo(pageFromHash(), { updateHash: false }));
+window.addEventListener("hashchange", () => {
+  const page = pageFromHash();
+  goTo(page, { updateHash: false });
+  if (location.hash !== `#${page}`) history.replaceState(null, "", `#${page}`);
+});
 
 loadPartial("header", "partials/header.html");
 loadPartial("footer", "partials/footer.html");
