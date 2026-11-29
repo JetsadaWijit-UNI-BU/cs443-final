@@ -10,6 +10,7 @@ Repository for the **CS443 Data Warehousing** final project: a mini data warehou
 | `src/extract/` | Scripts that download raw sources |
 | `src/profiling/` | Raw readers and source profiling |
 | `src/staging/` | Extract every raw source into the `stg_*` tables |
+| `src/transform/` | Cleaning rules, DQ log and quarantine |
 | `src/config.py` | Shared paths and the analysis window |
 | `data/raw/` | Raw files exactly as downloaded; sources, licenses and known issues in [`data/raw/README.md`](data/raw/README.md) |
 | `data/profiling/` | Source inventory and data quality issue tables |
@@ -29,6 +30,7 @@ python -m src.extract.fetch_holidays   # Thai public holidays
 python -m src.extract.fetch_weather    # daily weather, needs internet access
 python -m src.profiling.profile_sources # source profiling
 python -m src.staging.build_staging    # stg_* tables in data/warehouse/tourism_dw.db
+python -m src.transform.clean          # clean_* tables, dq_log and quarantine_tourism
 ```
 
 Then open `src/pipeline.ipynb` and choose **Run All**.

@@ -48,13 +48,12 @@ Outputs in `data/profiling/`. 22 checks across 6 DQ dimensions; key problems:
 
 **Decision:** MOTS revised figures are the source of truth from Jan 2023; Kaggle covers Jan 2019 to Dec 2022. Kaggle Jan and Feb 2023 values are logged for reconciliation only.
 
-Pending owner decisions: handling of negative values and zeros.
+**Decision (negatives and zeros):** quarantine the 2 negative values with a DQ log entry; keep the 1,648 zeros as real values flagged `is_zero` and `is_covid_period` (COVID 19 period Mar 2020 to Sep 2022).
+
+## Transform findings (step 4)
+
+14 rules in `src/transform/clean.py`, logged in `dq_log`. `clean_tourism` has 57,902 rows (77 provinces x 94 months x 8 variables, minus 2 quarantined). Kaggle puts Sisaket in the south, so regions come from the MOTS regional grouping (central 18 including Bangkok and the west, east 8, north 17, northeast 20, south 14).
 
 ## Next step
 
-Step 3, Extract to Staging, is done. Staging tables in `data/warehouse/tourism_dw.db`:
-
-* `stg_tourism`: Kaggle v2 (`KAGGLE_CSV`, 30,800 rows) and MOTS monthly (`MOTS_XLSX`, 45,152 rows, both year columns of every sheet) in one common schema, raw values kept.
-* `stg_holiday` (`HOLIDAYS_JSON`, 213 rows), `stg_weather` (`OPENMETEO_JSON`, empty until the weather data is downloaded), `stg_extract_log` (row count per table and source file).
-
-Next: step 4, Transform and Data Quality, which needs the owner's decision on negative values and zeros.
+Steps 4, 5 and 6 are built on stacked branches `feat/transform`, `feat/dimensional-model` and `feat/scd-province`, each with a pull request the owner reviews before merging.

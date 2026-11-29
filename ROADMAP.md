@@ -16,7 +16,7 @@ Thai tourism and hotel occupancy, focused on the **Central Region** with the oth
   5. How do government promoted secondary provinces grow compared with main provinces?
 - [x] **2. Source profiling**: source inventory and data quality issue table (outputs in `data/profiling/`)
 - [x] **3. Extract to staging**: `stg_*` tables with `source_system` (`src/staging/`, notebook section 3)
-- [ ] **4. Transform and data quality**: at least 6 cleaning rules, DQ log and quarantine
+- [x] **4. Transform and data quality**: at least 6 cleaning rules, DQ log and quarantine (14 rules in `src/transform/`, notebook section 4)
 - [ ] **5. Dimensional design**: star schema, grain, data dictionary
 - [ ] **6. Slowly changing dimension**: at least one SCD Type 2 dimension
 - [ ] **7. Load and reconciliation**: DDL, row count, totals and foreign key checks
