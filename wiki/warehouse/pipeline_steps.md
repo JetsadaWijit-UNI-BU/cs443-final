@@ -13,7 +13,7 @@ The pipeline follows the 10 steps of the assignment. Row counts are from the bui
 | 7. Load and reconciliation | `src/load/` | `fact_tourism` (14,476), `fact_occupancy` (7,238), `fact_weather` (0), `recon_results`, `data/warehouse/csv/` |
 | 8. Data mart and aggregate | `src/mart/` | Views `mart_tourism_monthly`, `mart_occupancy_monthly`, `mart_central_tourism`; tables `agg_region_year`, `agg_province_month` |
 | 9. OLAP queries | `src/olap/` | 10 queries with interpretations (shown in the notebook) |
-| 10. Dashboard and insight | `src/dashboard/` | `dashboard/index.html`, `style.css`, `script.js`, `plotly.min.js` |
+| 10. Dashboard and insight | `src/dashboard/` | `docs/dashboard/index.html`, `style.css`, `script.js`, `plotly.min.js` |
 
 ## Business questions
 

@@ -1,7 +1,8 @@
 // Loads header/footer partials and every contents/{n}/prompt.md and answer.md pair,
 // then shows one pair at a time with numbered pagination.
 // Folders docs/contents/1, 2, 3, ... are read until the next one is missing.
-const CONTENT_DIR = "contents";
+// Paths are relative to docs/agents-log/index.html.
+const CONTENT_DIR = "../contents";
 
 async function fetchText(path) {
   const res = await fetch(path, { cache: "no-cache" });
@@ -203,6 +204,6 @@ window.addEventListener("hashchange", () => {
   if (location.hash !== `#${page}`) history.replaceState(null, "", `#${page}`);
 });
 
-loadPartial("header", "partials/header.html");
-loadPartial("footer", "partials/footer.html");
+loadPartial("header", "../partials/header.html");
+loadPartial("footer", "../partials/footer.html");
 loadLog();

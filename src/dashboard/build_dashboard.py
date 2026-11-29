@@ -1,6 +1,7 @@
 """Step 10: dashboard and insight.
 
-Builds the HTML dashboard from the data mart into dashboard/:
+Builds the HTML dashboard from the data mart into docs/dashboard/, part of the docs
+site (docs/index.html links it and the agents log through the same top navigation):
     index.html     page layout, KPI tiles, insights and the province x month rows as JSON
     style.css      layout and light and dark theme
     script.js      filters, KPIs and charts
@@ -192,6 +193,15 @@ INDEX_TEMPLATE = r"""<!doctype html>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<nav class="site-nav" aria-label="Site">
+  <div class="site-nav__inner">
+    <a class="site-nav__brand" href="../index.html">CS443 Tourism DW</a>
+    <div class="site-nav__links">
+      <a href="index.html" aria-current="page">Dashboard</a>
+      <a href="../agents-log/index.html">Agents Log</a>
+    </div>
+  </div>
+</nav>
 <div class="wrap">
   <header>
     <div>
@@ -269,6 +279,15 @@ STYLE_CSS = r""":root {
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--page); color: var(--ink);
   font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.site-nav { background: var(--surface); border-bottom: 1px solid var(--border); }
+.site-nav__inner { max-width: 1280px; margin: 0 auto; padding: 0 16px; display: flex; align-items: center;
+  justify-content: space-between; gap: 4px 16px; min-height: 52px; flex-wrap: wrap; padding-block: 6px; }
+.site-nav__brand { font-weight: 700; color: var(--ink); text-decoration: none; }
+.site-nav__links { display: flex; gap: 4px; }
+.site-nav__links a { color: var(--ink-2); text-decoration: none; font-weight: 600; font-size: 0.95rem;
+  padding: 6px 12px; border-radius: 8px; }
+.site-nav__links a:hover { background: var(--grid); color: var(--ink); }
+.site-nav__links a[aria-current="page"] { background: var(--grid); color: var(--s1); }
 .wrap { max-width: 1280px; margin: 0 auto; padding: 24px 16px 48px; }
 header { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: flex-end; justify-content: space-between; }
 h1 { font-size: 1.6rem; margin: 0; }
