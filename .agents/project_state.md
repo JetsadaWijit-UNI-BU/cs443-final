@@ -70,6 +70,10 @@ Design in `design/star_schema.md`. Facts: `fact_tourism` (province x month x vis
 
 `src/mart/build_mart.py`: views `mart_tourism_monthly`, `mart_occupancy_monthly`, `mart_central_tourism` (Central Region data mart); aggregate tables `agg_region_year` (80 rows) and `agg_province_month` (7,238 rows, Thai and foreign rolled up with occupancy). The same yearly revenue per region question gives the same total from the fact (14,476 rows) and both aggregates.
 
+## OLAP queries (step 9)
+
+10 queries in `src/olap/queries.py` cover roll-up, drill-down, slice, dice, pivot and window functions for Q1 to Q5. Key findings (data as of 2026-11-29): Central is the only region below 2019 revenue in 2025 (91.3%) because Bangkok fell; small Central provinces grow fastest; December is the high season and the rainy season (May to Oct) the low; months with 2 or more long weekends draw 4.4% more Thai visitors; during the 2024 tax incentive secondary provinces grew less than main ones (12.1% vs 21.4%). Q3 by rainfall waits for the weather data.
+
 ## Next step
 
 Steps 4, 5 and 6 are built on stacked branches `feat/transform`, `feat/dimensional-model` and `feat/scd-province`, each with a pull request the owner reviews before merging.

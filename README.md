@@ -14,6 +14,7 @@ Repository for the **CS443 Data Warehousing** final project: a mini data warehou
 | `src/model/` | Star schema DDL, data dictionary and dimension builds |
 | `src/load/` | Fact load, reconciliation and CSV export |
 | `src/mart/` | Data mart views and aggregate tables |
+| `src/olap/` | OLAP queries with interpretations |
 | `design/` | Star schema design, bus matrix and data dictionary |
 | `src/config.py` | Shared paths and the analysis window |
 | `data/raw/` | Raw files exactly as downloaded; sources, licenses and known issues in [`data/raw/README.md`](data/raw/README.md) |
@@ -39,6 +40,7 @@ python -m src.model.build_dimensions   # star schema and dimensions, writes desi
 python -m src.model.scd_province       # dim_province as SCD Type 2
 python -m src.load.load_facts          # facts, recon_results and CSV export to data/warehouse/csv/
 python -m src.mart.build_mart          # mart_* views and agg_* tables
+python -m src.olap.queries             # OLAP query results and interpretations
 ```
 
 Then open `src/pipeline.ipynb` and choose **Run All**.
