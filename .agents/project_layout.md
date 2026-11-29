@@ -7,7 +7,7 @@ description: Where code, data, docs and the final report live
 
 | Path | Content |
 |---|---|
-| `src/` | All code. `src/pipeline.ipynb` runs the whole pipeline with Run All; logic lives in `.py` and `.sql` files it calls. |
+| `src/` | All code. `src/pipeline.ipynb` runs the whole pipeline with Run All and is **self contained** (no imports from `src/`), so it also runs on Google Colab. The `.py` and `.sql` files keep the same logic for command line use. |
 | `src/extract/` | Scripts that download raw sources. |
 | `data/raw/` | Raw files exactly as downloaded, described in `data/raw/README.md`. Never edit them. |
 | `src/profiling/` | Raw readers and source profiling (step 2). |
@@ -19,3 +19,5 @@ description: Where code, data, docs and the final report live
 | `report.html` | Final report in the root. Create it **only after all work is finished**, with CSS and script inline. |
 
 Python dependencies are listed in `requirements.txt`.
+
+**Keep in sync:** when a function in a `.py` file changes, update the same function in `src/pipeline.ipynb` in the same commit, and the other way round.
