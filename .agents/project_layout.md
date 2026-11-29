@@ -25,7 +25,7 @@ description: Where code, data, docs and the final report live
 | `docs/` | Prompt and answer log and its web view. |
 | `reference/` | Assignment brief, Data Cafe workshop and its sample data (do not use its domain or data). |
 | `README.md` | Only a short summary of the project contents, a link table to every page in `wiki/`, and the license. Add a row when a wiki page is added. |
-| `wiki/` | Human documentation, one topic per page: `wiki/{section}/{page}.md` (snake_case names, sections such as `getting_started`, `repository`, `data`, `warehouse`, `dashboard`, `usage_log`), indexed in `wiki/README.md`. Update the matching page when commands, outputs or structure change. |
+| `wiki/` | Human documentation, one topic per page: `wiki/{section}/{page}.md` (snake_case names, sections such as `getting_started`, `repository`, `data`, `warehouse`, `dashboard`, `usage_log`), indexed in `wiki/README.md`. How to write and update it: `.agents/wiki.md`. |
 | `ROADMAP.md` | Progress checklist, scope and deliverables. Tick items as steps finish. |
 | `report.html` | Final report in the root. Create it **only after all work is finished**, with CSS and script inline. |
 
