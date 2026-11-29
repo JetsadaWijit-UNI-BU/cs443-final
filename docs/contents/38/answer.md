@@ -30,3 +30,20 @@ The first version of the raw source check failed for 2025 because it took each y
 | `agg_region_year` | 80 (0.55%) | under 0.1 ms |
 
 All three give the same revenue total (15.55 trillion baht over Jan 2019 to Oct 2026).
+
+## Step 9: OLAP queries (`feat/olap-queries`)
+
+`src/olap/queries.py` and notebook section 9 hold 10 queries, each with the business question, the OLAP operation, the SQL, the result and an interpretation:
+
+| Query | Question | Operation | Finding |
+|---|---|---|---|
+| OLAP1 | Q1 | Roll-up | Country revenue 2025 is 106.5% of 2019, but Central is the only region below (91.3%) |
+| OLAP2 | Q1 | Window (LAG, RANK) | Bangkok is 79% of Central revenue but fell 4.8%; Nakhon Pathom grew fastest (+9.9%) |
+| OLAP3 | Q1 | Drill-down | Prachuap Khiri Khan peaks in December and January, lowest in September |
+| OLAP4 | Q2 | Pivot | 2025 occupancy above 2023 in every month, still up to 10 points below 2019 |
+| OLAP5 | Q2 | Window (RANK, moving average) | December is the high season; May to October the low season |
+| OLAP6 | Q3 | Slice | Rainy season occupancy 55.9% vs winter 60.3%; rainfall bands wait for weather data |
+| OLAP7 | Q4 | Dice + window | Months with 2 or more long weekends: Thai visitor index 104.4 |
+| OLAP8 | Q5 | Dice on SCD Type 2 | 2024 incentive months: secondary +12.1% vs main +21.4% revenue |
+| OLAP9 | Q5 | Roll-up + window | Secondary share rose in COVID (32.5% in 2021) and is back to 18.3% |
+| OLAP10 | Q1 | Pivot | Only Bangkok depends on foreign visitors (69% of revenue) |
