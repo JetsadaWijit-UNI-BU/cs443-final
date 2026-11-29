@@ -204,6 +204,6 @@ window.addEventListener("hashchange", () => {
   if (location.hash !== `#${page}`) history.replaceState(null, "", `#${page}`);
 });
 
-loadPartial("header", "../partials/agents-log/header.html");
-loadPartial("footer", "../partials/agents-log/footer.html");
+loadPartial("header", "../partials/header.html");
+loadPartial("footer", "../partials/footer.html");
 loadLog();
