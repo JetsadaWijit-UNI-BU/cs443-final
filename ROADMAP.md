@@ -15,7 +15,7 @@ Thai tourism and hotel occupancy, focused on the **Central Region** with the oth
   4. Do long holidays and festivals really increase visitor numbers?
   5. How do government promoted secondary provinces grow compared with main provinces?
 - [x] **2. Source profiling**: source inventory and data quality issue table (outputs in `data/profiling/`)
-- [ ] **3. Extract to staging**: `stg_*` tables with `source_system`
+- [x] **3. Extract to staging**: `stg_*` tables with `source_system` (`src/staging/`, notebook section 3)
 - [ ] **4. Transform and data quality**: at least 6 cleaning rules, DQ log and quarantine
 - [ ] **5. Dimensional design**: star schema, grain, data dictionary
 - [ ] **6. Slowly changing dimension**: at least one SCD Type 2 dimension

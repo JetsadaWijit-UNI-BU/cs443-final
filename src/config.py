@@ -8,6 +8,8 @@ KAGGLE_DIR = RAW_DIR / "kaggle"
 MOTS_DIR = RAW_DIR / "mots"
 OPENMETEO_DIR = RAW_DIR / "openmeteo"
 HOLIDAYS_DIR = RAW_DIR / "holidays"
+WAREHOUSE_DIR = DATA_DIR / "warehouse"
+DB_PATH = WAREHOUSE_DIR / "tourism_dw.db"
 
 KAGGLE_FILE = KAGGLE_DIR / "2019_2023_domestic_tourism_v2.csv"
 

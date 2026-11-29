@@ -52,4 +52,9 @@ Pending owner decisions: handling of negative values and zeros.
 
 ## Next step
 
-Owner reviews the profiling results and decides the open questions, then step 3, Extract to Staging, on a new branch from `master`.
+Step 3, Extract to Staging, is done. Staging tables in `data/warehouse/tourism_dw.db`:
+
+* `stg_tourism`: Kaggle v2 (`KAGGLE_CSV`, 30,800 rows) and MOTS monthly (`MOTS_XLSX`, 45,152 rows, both year columns of every sheet) in one common schema, raw values kept.
+* `stg_holiday` (`HOLIDAYS_JSON`, 213 rows), `stg_weather` (`OPENMETEO_JSON`, empty until the weather data is downloaded), `stg_extract_log` (row count per table and source file).
+
+Next: step 4, Transform and Data Quality, which needs the owner's decision on negative values and zeros.
