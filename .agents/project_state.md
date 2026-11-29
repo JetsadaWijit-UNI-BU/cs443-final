@@ -18,7 +18,7 @@ Read the full log in `docs/contents/{n}/` for detail. Update this file whenever 
   3. Does weather or rainfall affect visitor numbers and occupancy?
   4. Do long holidays and festivals really increase visitor numbers?
   5. How do government promoted secondary provinces grow compared with main provinces? (SCD Type 2)
-* **Code format:** `src/pipeline.ipynb` (Run All) calling `.py` and `.sql` modules.
+* **Code format:** `src/pipeline.ipynb` is self contained (runs alone, including on Google Colab); the `.py` and `.sql` files are kept with the same logic.
 * **History:** keep git history as is (no rewrite to purge `data.zip`).
 
 ## Sources
