@@ -74,6 +74,10 @@ Design in `design/star_schema.md`. Facts: `fact_tourism` (province x month x vis
 
 10 queries in `src/olap/queries.py` cover roll-up, drill-down, slice, dice, pivot and window functions for Q1 to Q5. Key findings (data as of 2026-11-29): Central is the only region below 2019 revenue in 2025 (91.3%) because Bangkok fell; small Central provinces grow fastest; December is the high season and the rainy season (May to Oct) the low; months with 2 or more long weekends draw 4.4% more Thai visitors; during the 2024 tax incentive secondary provinces grew less than main ones (12.1% vs 21.4%). Q3 by rainfall waits for the weather data.
 
+## Dashboard and insight (step 10)
+
+`src/dashboard/build_dashboard.py` writes `dashboard/` (`index.html`, `style.css`, `script.js`, `plotly.min.js`): 5 KPI tiles, 7 charts (revenue and growth by province, monthly revenue, occupancy heatmap, occupancy by season, long weekend visitor index, secondary vs main indexed to 2019), filters for region, province, visitor type and year, a table view, and 6 insight cards with recommendations whose numbers are computed from the warehouse. Default view: Central Region, 2025. Q3 uses the TMD season until the weather data is loaded.
+
 ## Next step
 
-Steps 4, 5 and 6 are built on stacked branches `feat/transform`, `feat/dimensional-model` and `feat/scd-province`, each with a pull request the owner reviews before merging.
+Steps 7 to 10 are built on stacked branches `feat/fact-load`, `feat/data-mart`, `feat/olap-queries` and `feat/dashboard` (on top of `fix/dimension-requirements`), each with a pull request the owner reviews before merging. After that: load the weather data, then the report, `report.html` and the presentation.
