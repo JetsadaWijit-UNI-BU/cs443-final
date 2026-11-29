@@ -6,7 +6,7 @@ Repository for the **CS443 Data Warehousing** final project: a mini data warehou
 
 | Path | Content |
 |---|---|
-| `src/pipeline.ipynb` | Self contained end to end pipeline; open from `src/` or upload to Google Colab and choose Run All |
+| `src/pipeline.ipynb` | Self contained end to end pipeline; open from `src/` or upload to Google Colab and choose Run All (the first code cell downloads the raw data from GitHub) |
 | `src/extract/` | Scripts that download raw sources |
 | `src/config.py` | Shared paths and the analysis window |
 | `data/raw/` | Raw files exactly as downloaded; sources, licenses and known issues in [`data/raw/README.md`](data/raw/README.md) |
