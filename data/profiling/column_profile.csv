@@ -1,0 +1,22 @@
+﻿source,column,dtype,null_count,distinct_count,min,max,example
+Kaggle v2,date,str,0,50,,,2019-01-01
+Kaggle v2,province_thai,str,0,77,,,กรุงเทพมหานคร
+Kaggle v2,province_eng,str,0,77,,,Bangkok
+Kaggle v2,region_thai,str,0,5,,,ภาคกลาง
+Kaggle v2,region_eng,str,0,5,,,central
+Kaggle v2,variable,str,0,8,,,ratio_tourist_stay
+Kaggle v2,value,float64,0,23267,-4250.0,110287280000.0,93.37
+MOTS monthly,source_file,str,0,3,,,2024_monthly_province.xlsx
+MOTS monthly,sheet,str,0,34,,,ม.ค.2567(R)
+MOTS monthly,excel_row,int64,0,83,5.0,87.0,5
+MOTS monthly,row_label,str,0,86,,,กรุงเทพมหานคร
+MOTS monthly,year_be,int64,0,4,2566.0,2569.0,2567
+MOTS monthly,month,int64,0,12,1.0,12.0,1
+MOTS monthly,is_current_year,bool,0,2,,,True
+MOTS monthly,status,str,0,2,,,R
+MOTS monthly,variable,str,0,8,,,ratio_tourist_stay
+MOTS monthly,value,float64,0,27817,0.14000000000000007,34009684.0,82.23
+MOTS monthly,year_ce,int64,0,4,2023.0,2026.0,2024
+Holidays,date,str,0,213,,,2019-01-01
+Holidays,name,str,0,39,,,New Year's Day
+Holidays,country_code,str,0,1,,,TH

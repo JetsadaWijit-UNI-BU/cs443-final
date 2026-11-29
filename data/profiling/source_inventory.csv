@@ -1,0 +1,5 @@
+﻿source,path,format,rows,columns,grain,coverage,provinces,null_cells,duplicate_keys
+Kaggle domestic tourism v2,data/raw/kaggle/2019_2023_domestic_tourism_v2.csv,CSV,30800.0,7.0,province x month x variable (long),2019-01-01 to 2023-02-01,77.0,0.0,0.0
+MOTS monthly by province,"data/raw/mots/{2024,2025,2026}_monthly_province.xlsx","Excel (3 files, 34 monthly sheets)",45152.0,12.0,sheet x row label x variable x year column (unpivoted wide sheets),2023-01-01 to 2026-10-01,77.0,0.0,0.0
+Thai public holidays,data/raw/holidays/2019_2026_thai_public_holidays.json,JSON,213.0,3.0,holiday x date,2019-01-01 to 2026-12-31,,0.0,0.0
+Open Meteo daily weather,data/raw/openmeteo/,JSON,,,province x day,not downloaded yet,,,
