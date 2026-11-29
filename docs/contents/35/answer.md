@@ -1,0 +1,3 @@
+# Agent Answer 35
+
+The rule fits the responsibility of `.agents/branching.md`, so it is added there as a new **Branch scope** section on branch `docs/branch-scope` (from `master`) instead of a new file. It says that each branch works only on its own task, that out of scope work gets a new branch and pull request, and that continued work (fixing errors in the branch's own code, owner follow ups on the same task, and the docs and log updates describing it) stays on the same branch. Three examples cover a fix, a follow up and an out of scope change. The `AGENTS.md` index entry for Branching now mentions branch scope and triggers before committing work that may be outside the current branch's scope.
