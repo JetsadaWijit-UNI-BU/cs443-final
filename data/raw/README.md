@@ -55,6 +55,17 @@ Ministry of Tourism and Sports (MOTS), https://www.mots.go.th, tourism statistic
 * License: MIT
 * Note: includes some observances that are not days off, such as National Children's Day; handled in cleaning.
 
+## policy/
+
+| File | Content |
+|---|---|
+| `2018_2024_secondary_city_policy.csv` | Government secondary tourism provinces policy, one row per province and policy (110 rows), used for the SCD Type 2 `dim_province` |
+
+* **Compiled by hand, not downloaded:** the agent typed this file from the news reports cited in its `source` and `source_url` columns, because no official machine readable list was found. Verify against the sources before relying on it.
+* `SECONDARY_CITY_LIST`: the 55 secondary tourism provinces, effective 2018-01-01 (Bangkok Post report on the tax deduction for touring the 55 provinces; the same 55 provinces are listed by TAT News on 13 June 2024).
+* `TAX_INCENTIVE_2024`: the secondary city tax incentive for travel between 2024-05-01 and 2024-11-30 (Daily News, 6 June 2024, on the cabinet resolution of 4 June 2024).
+* Not covered: the exact date of the rename from "เมืองรอง" to "เมืองน่าเที่ยว" (first seen 11 June 2024) is not used, because only the name changed.
+
 ## openmeteo/
 
 | File | Content |

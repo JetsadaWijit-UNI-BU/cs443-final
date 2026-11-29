@@ -8,6 +8,7 @@ KAGGLE_DIR = RAW_DIR / "kaggle"
 MOTS_DIR = RAW_DIR / "mots"
 OPENMETEO_DIR = RAW_DIR / "openmeteo"
 HOLIDAYS_DIR = RAW_DIR / "holidays"
+POLICY_DIR = RAW_DIR / "policy"
 WAREHOUSE_DIR = DATA_DIR / "warehouse"
 DB_PATH = WAREHOUSE_DIR / "tourism_dw.db"
 
