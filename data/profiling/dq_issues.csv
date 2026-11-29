@@ -1,0 +1,23 @@
+﻿source,dq_dimension,issue,affected_rows,example,handling_idea
+Kaggle,Consistency,English province names have leading or trailing spaces,30400,'Lopburi ',Trim whitespace
+Kaggle,Validity,Negative values in count or revenue variables,2,Nakhon Pathom 2021-07-01 revenue_foreign=-4250.0; Nakhon Pathom 2021-08-01 revenue_foreign=-4250.0,Quarantine; cannot be negative
+Kaggle,Accuracy,Zero values (mostly COVID 19 lockdown months),1648,2020-04-01 has the most zeros,Keep as real zero but flag the COVID period
+Kaggle,Consistency,Version 1 labels revenue as net_profit and stores it in million baht,11550,net_profit_all 81926.49 = revenue_all 81926490000 in v2,Use v2 only
+Kaggle,Validity,Occupancy rate outside 0 to 100,0,,Quarantine
+Kaggle,Consistency,no_tourist_all differs from Thai plus foreign,0,,Recalculate total from parts or keep source total and log
+Kaggle,Consistency,revenue_all differs from Thai plus foreign,0,,Recalculate total from parts or keep source total and log
+MOTS,Validity,Regional subtotal and grand total rows mixed with provinces,3264,"ภาคกลาง+ตว.ตก, ภาคกลางไม่รวมกรุงเทพฯ, ภาคตะวันออก, ภาคตะวันออกเฉียงเหนือ, ภาคเหนือ, ภาคใต้, รวมทั้งหมด",Exclude; recompute totals in the warehouse
+MOTS,Consistency,Province names misspelled compared with Kaggle,768,"ประจวบศิรีขันธ์, ศรีษะเกษ",Map to the standard province name
+MOTS,Consistency,Regional subtotal label changes between files,160,"ภาคกลางไม่รวมกรุงเทพฯ in 2024 and 2025, ภาคกลาง+ตว.ตก in 2026_monthly_province.xlsx",Use our own region dimension instead of source subtotals
+MOTS,Consistency,Revenue in million baht while Kaggle v2 uses baht,16932,Bangkok Jan 2024 revenue_all 76337.8 (million baht),Convert to baht
+MOTS,Consistency,Buddhist Era years and Thai month names in sheet names,34,ม.ค.2567(R),Convert to Gregorian dates
+MOTS,Timeliness,Preliminary (P) figures that may still be revised,4648,"ก.ค.2569p, ก.ย.2569p, ต.ค.2569p, ...",Load with a status flag
+MOTS,Consistency,no_tourist_all differs from Thai plus foreign,0,,Recalculate total from parts or keep source total and log
+MOTS,Consistency,revenue_all differs from Thai plus foreign,0,,Recalculate total from parts or keep source total and log
+MOTS,Validity,Occupancy rate outside 0 to 100,0,,Quarantine
+Kaggle and MOTS,Consistency,Conflicting values: Kaggle vs MOTS previous year column (Jan to Feb 2023),1228,Bangkok 2023-01 ratio_tourist_stay: 75.02 vs 73.53,Choose a source of truth per period and log the differences
+Kaggle and MOTS,Consistency,Conflicting values: MOTS current year vs the next file's previous year column (revisions),0,,Choose a source of truth per period and log the differences
+Holidays,Accuracy,Observances that are not days off,8,National Children's Day,Flag is_day_off = false
+Holidays,Uniqueness,Substitution days listed as separate holidays,39,Chakri Memorial Day (in lieu),"Keep, mark as substitution"
+Holidays,Uniqueness,Dates with more than one holiday name,0,,Combine names per date
+Open Meteo,Completeness,Daily weather not downloaded yet,0,data/raw/openmeteo/ is missing,Owner runs python -m src.extract.fetch_weather
