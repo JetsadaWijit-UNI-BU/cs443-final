@@ -56,6 +56,14 @@ async function loadPartial(id, path) {
   if (html) document.getElementById(id).innerHTML = html;
 }
 
+// The shared navigation does not know which page it is on; mark this page's link.
+function markCurrentNav() {
+  const here = location.href.split("#")[0];
+  document.querySelectorAll("#nav .site-nav__links a").forEach((a) => {
+    if (a.href === here) a.setAttribute("aria-current", "page");
+  });
+}
+
 // Pagination state: entries are parsed once into HTML; the page keeps one
 // entry card and only swaps the text inside it.
 const state = { entries: [], current: -1, view: null, pager: null };
@@ -204,6 +212,7 @@ window.addEventListener("hashchange", () => {
   if (location.hash !== `#${page}`) history.replaceState(null, "", `#${page}`);
 });
 
+loadPartial("nav", "../partials/nav.html").then(markCurrentNav);
 loadPartial("header", "../partials/header.html");
 loadPartial("footer", "../partials/footer.html");
 loadLog();

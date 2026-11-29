@@ -6,8 +6,9 @@ links it and the agents log through the same top navigation):
     docs/css/dashboard/style.css            dashboard layout and light and dark theme
     docs/scripts/dashboard/script.js        filters, KPIs and charts
     docs/scripts/dashboard/plotly.min.js    Plotly.js copied from the plotly Python package
-The page also uses the shared site styles docs/css/main.css and docs/css/header.css
-(navigation); outside a clone they are downloaded from the repository once.
+The page also uses the shared site styles docs/css/main.css and docs/css/header.css,
+and the navigation from docs/partials/nav.html is copied into index.html at build
+time; outside a clone these files are downloaded from the repository once.
 Every file is local, so index.html opens from disk with no server and no
 internet access.
     KPIs     revenue, growth over the same months of the previous year,
@@ -32,8 +33,9 @@ import requests
 from src.config import DASHBOARD_DIR, DB_PATH, DOCS_DIR
 
 DASHBOARD_FILE = DASHBOARD_DIR / "index.html"
-SHARED_CSS = ["css/main.css", "css/header.css"]  # site wide styles, kept in the repository
-SHARED_CSS_URL = "https://raw.githubusercontent.com/JetsadaWijit-UNI-BU/cs443-final/master/docs/"
+# Site wide files kept in the repository: shared styles and the navigation partial.
+SHARED_FILES = ["css/main.css", "css/header.css", "partials/nav.html"]
+SHARED_URL = "https://raw.githubusercontent.com/JetsadaWijit-UNI-BU/cs443-final/master/docs/"
 FULL_YEAR = 2025  # last complete year; 2026 has data to October only
 
 ROWS_SQL = """
@@ -201,15 +203,7 @@ INDEX_TEMPLATE = r"""<!doctype html>
 <link rel="stylesheet" href="../css/dashboard/style.css">
 </head>
 <body>
-<nav class="site-nav" aria-label="Site">
-  <div class="site-nav__inner">
-    <a class="site-nav__brand" href="../index.html">CS443 Tourism DW</a>
-    <div class="site-nav__links">
-      <a href="index.html" aria-current="page">Dashboard</a>
-      <a href="../agents-log/index.html">Agents Log</a>
-    </div>
-  </div>
-</nav>
+__NAV__
 <div class="wrap">
   <header>
     <div>
@@ -566,16 +560,24 @@ def render_index(payload: dict, cards: list[dict]) -> str:
         f'<p>{c["text"]}</p><p class="action"><b>Recommendation:</b> {c["action"]}</p></article>'
         for c in cards)
     data = json.dumps(payload, separators=(",", ":")).replace("</", "<\\/")  # cannot close the script tag
-    return INDEX_TEMPLATE.replace("__INSIGHTS__", insights).replace("__DATA__", data)
+    return (INDEX_TEMPLATE.replace("__NAV__", nav_html())
+            .replace("__INSIGHTS__", insights).replace("__DATA__", data))
 
 
-def ensure_shared_css() -> None:
-    """The shared site styles exist in a clone; when the notebook runs elsewhere, fetch them once."""
-    for name in SHARED_CSS:
+def nav_html() -> str:
+    """The shared navigation partial, copied into the page at build time so it still opens from disk."""
+    nav = (DOCS_DIR / "partials" / "nav.html").read_text(encoding="utf-8")
+    nav = re.sub(r"<!--.*?-->\n?", "", nav, flags=re.S).strip()
+    return nav.replace('<a href="../dashboard/index.html">', '<a href="../dashboard/index.html" aria-current="page">')
+
+
+def ensure_shared_files() -> None:
+    """The shared site files exist in a clone; when the notebook runs elsewhere, fetch them once."""
+    for name in SHARED_FILES:
         path = DOCS_DIR / name
         if not path.exists():
             path.parent.mkdir(parents=True, exist_ok=True)
-            res = requests.get(SHARED_CSS_URL + name, timeout=30)
+            res = requests.get(SHARED_URL + name, timeout=30)
             res.raise_for_status()
             path.write_text(res.text, encoding="utf-8")
 
@@ -593,6 +595,7 @@ def run_dashboard() -> dict:
     with sqlite3.connect(DB_PATH) as conn:
         df = load_rows(conn)
     cards = insight_cards(compute_insights(df))
+    ensure_shared_files()
     files = {
         DASHBOARD_FILE: render_index(to_payload(df), cards),
         DOCS_DIR / "css" / "dashboard" / "style.css": STYLE_CSS,
@@ -602,7 +605,6 @@ def run_dashboard() -> dict:
     for path, text in files.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
-    ensure_shared_css()
     return {"path": DASHBOARD_FILE, "rows": len(df), "kpis": kpi_table(df),
             "insights": pd.DataFrame(cards)}
 
