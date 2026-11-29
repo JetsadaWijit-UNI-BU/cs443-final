@@ -12,7 +12,7 @@ from datetime import datetime
 
 import pandas as pd
 
-from src.config import DB_PATH, HOLIDAYS_DIR, KAGGLE_FILE, OPENMETEO_DIR, WAREHOUSE_DIR
+from src.config import DB_PATH, HOLIDAYS_DIR, KAGGLE_FILE, OPENMETEO_DIR, POLICY_DIR, WAREHOUSE_DIR
 from src.profiling import readers
 
 # Column order shared by both tourism sources (Kaggle CSV and MOTS Excel).
@@ -107,12 +107,27 @@ def stage_weather() -> pd.DataFrame:
     return stg.reindex(columns=STG_WEATHER_COLS)
 
 
+def stage_policy() -> pd.DataFrame:
+    """Secondary city policy periods (one row per province and policy)."""
+    path = next(POLICY_DIR.glob("*_secondary_city_policy.csv"))
+    stg = pd.read_csv(path, dtype=str, keep_default_na=False).rename(columns={
+        "province_thai": "province_thai_raw",
+        "effective_from": "effective_from_raw",
+        "effective_to": "effective_to_raw",
+    })
+    stg.insert(0, "source_row", range(2, len(stg) + 2))  # line number in the CSV, after the header
+    stg.insert(0, "source_file", path.name)
+    stg.insert(0, "source_system", "POLICY_CSV")
+    return stg
+
+
 def build_staging() -> dict[str, pd.DataFrame]:
     """Write every stg_* table and the extract log; return the tables."""
     tables = {
         "stg_tourism": pd.concat([stage_kaggle(), stage_mots()], ignore_index=True),
         "stg_holiday": stage_holidays(),
         "stg_weather": stage_weather(),
+        "stg_policy": stage_policy(),
     }
     extracted_at = datetime.now().isoformat(timespec="seconds")
     log = pd.concat([
@@ -138,5 +153,5 @@ if __name__ == "__main__":
     out = main()
     pd.set_option("display.width", 200)
     print(out["stg_extract_log"].to_string(index=False))
-    for name in ("stg_tourism", "stg_holiday", "stg_weather"):
+    for name in ("stg_tourism", "stg_holiday", "stg_weather", "stg_policy"):
         print(f"{name}: {len(out[name]):,} rows")

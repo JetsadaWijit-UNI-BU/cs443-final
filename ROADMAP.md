@@ -18,7 +18,7 @@ Thai tourism and hotel occupancy, focused on the **Central Region** with the oth
 - [x] **3. Extract to staging**: `stg_*` tables with `source_system` (`src/staging/`, notebook section 3)
 - [x] **4. Transform and data quality**: at least 6 cleaning rules, DQ log and quarantine (14 rules in `src/transform/`, notebook section 4)
 - [x] **5. Dimensional design**: star schema, grain, data dictionary (`design/`, `src/model/`, notebook section 5)
-- [ ] **6. Slowly changing dimension**: at least one SCD Type 2 dimension
+- [x] **6. Slowly changing dimension**: at least one SCD Type 2 dimension (`dim_province`, notebook section 6)
 - [ ] **7. Load and reconciliation**: DDL, row count, totals and foreign key checks
 - [ ] **8. Data mart and aggregate**: at least one view and one aggregate table
 - [ ] **9. OLAP queries**: at least 8 queries with roll up, drill down, slice, dice, pivot and a window function
@@ -30,7 +30,7 @@ Thai tourism and hotel occupancy, focused on the **Central Region** with the oth
 - [x] MOTS monthly tourism by province, 2023 to Oct 2026
 - [x] Thai public holidays, 2019 to 2026
 - [ ] Open Meteo daily weather (run `python -m src.extract.fetch_weather` with internet access)
-- [ ] Secondary tourism cities list for SCD Type 2
+- [x] Secondary tourism cities policy for SCD Type 2 (compiled from news reports, `data/raw/policy/`)
 
 ## Deliverables
 

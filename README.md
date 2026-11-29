@@ -34,6 +34,7 @@ python -m src.profiling.profile_sources # source profiling
 python -m src.staging.build_staging    # stg_* tables in data/warehouse/tourism_dw.db
 python -m src.transform.clean          # clean_* tables, dq_log and quarantine_tourism
 python -m src.model.build_dimensions   # star schema and dimensions, writes design/data_dictionary.md
+python -m src.model.scd_province       # dim_province as SCD Type 2
 ```
 
 Then open `src/pipeline.ipynb` and choose **Run All**.
