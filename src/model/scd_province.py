@@ -19,16 +19,23 @@ from src.config import DB_PATH
 
 SCD2_COLUMNS = ["is_secondary_city", "promotion_status"]
 TYPE1_COLUMNS = ["province_thai", "region_eng", "region_thai", "is_bangkok"]
-OPEN_END = "9999-12-31"
+OPEN_END = "9999-12-31"  # stored in the dimension as text
+# 9999-12-31 does not fit a pandas nanosecond Timestamp (pandas 2.x, as on Colab), so
+# open ended policies use the largest Timestamp day while dates are compared in memory.
+OPEN_END_TS = pd.Timestamp.max.normalize()
 DIM_PROVINCE_COLS = ["province_key", "province_eng", *TYPE1_COLUMNS[:3], "is_bangkok", *SCD2_COLUMNS,
                      "effective_from", "effective_to", "is_current", "version"]
+UNKNOWN_PROVINCE = {"province_key": 0, "province_eng": "Unknown", "province_thai": "ไม่ทราบ", "region_eng": "unknown",
+                    "region_thai": "ไม่ทราบ", "is_bangkok": 0, "is_secondary_city": 0, "promotion_status": "unknown",
+                    "effective_from": "1900-01-01", "effective_to": OPEN_END, "is_current": 1, "version": 0}
 
 
 def clean_policy(stg: pd.DataFrame) -> pd.DataFrame:
     p = stg.copy()
     p["province_thai"] = p["province_thai_raw"].str.strip()
-    p["effective_from"] = pd.to_datetime(p["effective_from_raw"])
-    p["effective_to"] = pd.to_datetime(p["effective_to_raw"].replace("", OPEN_END))
+    p["effective_from"] = pd.to_datetime(p["effective_from_raw"], format="%Y-%m-%d")
+    open_end = p["effective_to_raw"].fillna("").str.strip().isin(["", OPEN_END])
+    p["effective_to"] = pd.to_datetime(p["effective_to_raw"].where(~open_end), format="%Y-%m-%d").fillna(OPEN_END_TS)
     return p[["policy_id", "province_thai", "promotion_status", "effective_from", "effective_to"]]
 
 
@@ -70,7 +77,7 @@ def apply_scd2(dim: pd.DataFrame, snapshot: pd.DataFrame, as_of: pd.Timestamp) -
     if len(inserts):
         next_key = int(dim["province_key"].max()) + 1 if len(dim) else 1
         versions = dim.groupby("province_eng")["version"].max()
-        inserts["version"] = inserts["province_eng"].map(versions).fillna(0).astype(int) + 1
+        inserts["version"] = inserts["province_eng"].map(versions).astype(float).fillna(0).astype(int) + 1
         inserts["province_key"] = range(next_key, next_key + len(inserts))
         inserts["effective_from"] = as_of_text
         inserts["effective_to"] = OPEN_END
@@ -81,7 +88,7 @@ def apply_scd2(dim: pd.DataFrame, snapshot: pd.DataFrame, as_of: pd.Timestamp) -
 
 def change_dates(policy: pd.DataFrame) -> list[pd.Timestamp]:
     """Dates where some attribute may change: each policy start and the day after each policy end."""
-    ends = policy.loc[policy["effective_to"] < pd.Timestamp(OPEN_END), "effective_to"] + pd.Timedelta(days=1)
+    ends = policy.loc[policy["effective_to"] < OPEN_END_TS, "effective_to"] + pd.Timedelta(days=1)
     return sorted(set(policy["effective_from"]) | set(ends))
 
 
@@ -89,6 +96,7 @@ def build_dim_province(provinces: pd.DataFrame, policy: pd.DataFrame) -> pd.Data
     dim = pd.DataFrame(columns=DIM_PROVINCE_COLS)
     for as_of in change_dates(policy):
         dim = apply_scd2(dim, policy_snapshot(provinces, policy, as_of), as_of)
+    dim = pd.concat([pd.DataFrame([UNKNOWN_PROVINCE]), dim], ignore_index=True)  # Unknown member, key 0
     dim = dim.astype({"province_key": int, "is_bangkok": int, "is_secondary_city": int, "is_current": int, "version": int})
     return dim.sort_values("province_key").reset_index(drop=True)
 
@@ -109,6 +117,6 @@ def main() -> pd.DataFrame:
 
 if __name__ == "__main__":
     out = main()
-    print(f"dim_province: {len(out)} rows, {out['province_eng'].nunique()} provinces, {out['is_current'].sum()} current")
+    print(f"dim_province: {len(out)} rows including Unknown, {out['is_current'].sum()} current")
     print(out.groupby(["effective_from", "effective_to", "promotion_status"]).size().to_string())
     print(out[out["province_eng"] == "Lopburi"].to_string(index=False))

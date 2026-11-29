@@ -56,11 +56,11 @@ Outputs in `data/profiling/`. 22 checks across 6 DQ dimensions; key problems:
 
 ## Dimensional design (step 5)
 
-Design in `design/star_schema.md`. Facts: `fact_tourism` (province x month x visitor type, 14,476 rows), `fact_occupancy` and `fact_weather` (province x month). Dimensions: `dim_date` (month grain with season, COVID phase, holidays, long weekends), `dim_province` (SCD Type 2), `dim_visitor_type`, `dim_data_source`, `dim_rainfall_band`, `dim_data_quality` (junk). DDL and data dictionary in `src/model/schema.py`; facts are loaded in step 7.
+Design in `design/star_schema.md`. Facts: `fact_tourism` (province x month x visitor type, 14,476 rows), `fact_occupancy` and `fact_weather` (province x month). Dimensions: `dim_date` (month grain with season, COVID phase, holidays, long weekends), `dim_province` (SCD Type 2), `dim_visitor_type`, `dim_data_source`, `dim_rainfall_band`, `dim_data_quality` (junk). DDL and data dictionary in `src/model/schema.py`; facts are loaded in step 7. Every dimension has an Unknown row with surrogate key 0; SCD type per dimension is in the design file.
 
 ## Slowly changing dimension (step 6)
 
-`dim_province` is SCD Type 2 on `is_secondary_city` and `promotion_status` (Type 1 on names and region), built by `src/model/scd_province.py` from `data/raw/policy/2018_2024_secondary_city_policy.csv` (compiled by hand from cited news reports; owner should verify). 187 rows: 22 main provinces with 1 version; 55 secondary provinces with 3 versions (secondary city from 2018, tax incentive 1 May to 30 Nov 2024, secondary city again from 1 Dec 2024). Every province has exactly one version for every month.
+`dim_province` is SCD Type 2 on `is_secondary_city` and `promotion_status` (Type 1 on names and region), built by `src/model/scd_province.py` from `data/raw/policy/2018_2024_secondary_city_policy.csv` (compiled by hand from cited news reports; owner should verify). 188 rows (Unknown member plus 187): 22 main provinces with 1 version; 55 secondary provinces with 3 versions (secondary city from 2018, tax incentive 1 May to 30 Nov 2024, secondary city again from 1 Dec 2024). Every province has exactly one version for every month.
 
 ## Next step
 
