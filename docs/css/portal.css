@@ -1,0 +1,16 @@
+.portal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space); padding-block: var(--space) calc(2 * var(--space)); }
+.portal__card {
+  display: flex; flex-direction: column; gap: .5rem;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: clamp(1.25rem, 3vw, 2rem); color: var(--text); text-decoration: none;
+  transition: border-color .15s, transform .15s;
+}
+.portal__card:hover, .portal__card:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
+.portal__card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.portal__icon { width: 2.75rem; height: 2.75rem; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+.portal__card--log .portal__icon { background: var(--agent-soft); color: var(--agent); }
+.portal__title { margin: .25rem 0 0; font-size: 1.35rem; }
+.portal__text { margin: 0; color: var(--muted); flex: 1; }
+.portal__go { font-weight: 600; color: var(--accent); }
+@media (max-width: 36rem) { .portal { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .portal__card { transition: none; } .portal__card:hover { transform: none; } }

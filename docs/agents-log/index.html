@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agents Log</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/content.css">
+  <link rel="stylesheet" href="../css/footer.css">
+</head>
+<body>
+  <nav class="site-nav" aria-label="Site">
+    <div class="site-nav__inner">
+      <a class="site-nav__brand" href="../index.html">CS443 Tourism DW</a>
+      <div class="site-nav__links">
+        <a href="../dashboard/index.html">Dashboard</a>
+        <a href="index.html" aria-current="page">Agents Log</a>
+      </div>
+    </div>
+  </nav>
+  <div id="header"></div>
+  <main class="log">
+    <nav class="pager" id="pager" aria-label="Log pages" hidden></nav>
+    <section id="log" class="log__stage" aria-live="polite">
+      <p class="log__status">Loading log entries…</p>
+    </section>
+  </main>
+  <div id="footer"></div>
+  <script src="../scripts/content.js" defer></script>
+</body>
+</html>
