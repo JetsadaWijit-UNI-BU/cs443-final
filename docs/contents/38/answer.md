@@ -18,3 +18,15 @@ Steps 7 to 10 follow on stacked branches, each with its own pull request.
 * Foreign keys: no orphans, `PRAGMA foreign_key_check` clean, no row uses an Unknown member except the rainfall band (INFO, no weather data yet).
 
 The first version of the raw source check failed for 2025 because it took each year from the latest file that contains the year; the 2026 file only repeats Jan to Oct 2025. The check now takes the latest file per month, the same rule as the transform, and passes. Every dimension and fact is exported to CSV in `data/warehouse/csv/`.
+
+## Step 8: Data mart and aggregate (`feat/data-mart`)
+
+`src/mart/build_mart.py` and notebook section 8 create three views (`mart_tourism_monthly`, `mart_occupancy_monthly`, and the Central Region data mart `mart_central_tourism`) and two aggregate tables:
+
+| Object | Rows | Yearly revenue per region query |
+|---|---|---|
+| `fact_tourism` (with joins) | 14,476 | about 5 ms |
+| `agg_province_month` | 7,238 (50%) | about 2 ms |
+| `agg_region_year` | 80 (0.55%) | under 0.1 ms |
+
+All three give the same revenue total (15.55 trillion baht over Jan 2019 to Oct 2026).

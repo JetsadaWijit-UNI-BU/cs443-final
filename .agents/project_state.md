@@ -66,6 +66,10 @@ Design in `design/star_schema.md`. Facts: `fact_tourism` (province x month x vis
 
 `src/load/load_facts.py` loads `fact_tourism` (14,476 rows), `fact_occupancy` (7,238) and `fact_weather` (0 until the weather download) with surrogate key lookups (SCD Type 2 lookup for the province, Unknown = 0). `recon_results` has 50 PASS and 3 INFO checks: row counts from staging to facts, totals against clean data, yearly totals computed straight from staging, national monthly revenue within 0.1% of the MOTS grand total row, and no orphan foreign keys. The rainfall band is Unknown for every row until the weather data exists. CSV exports go to `data/warehouse/csv/`.
 
+## Data mart and aggregate (step 8)
+
+`src/mart/build_mart.py`: views `mart_tourism_monthly`, `mart_occupancy_monthly`, `mart_central_tourism` (Central Region data mart); aggregate tables `agg_region_year` (80 rows) and `agg_province_month` (7,238 rows, Thai and foreign rolled up with occupancy). The same yearly revenue per region question gives the same total from the fact (14,476 rows) and both aggregates.
+
 ## Next step
 
 Steps 4, 5 and 6 are built on stacked branches `feat/transform`, `feat/dimensional-model` and `feat/scd-province`, each with a pull request the owner reviews before merging.
