@@ -6,3 +6,15 @@ Before step 7, the assignment brief was checked again. Step 5 requires surrogate
 * `design/star_schema.md` lists the SCD type of each dimension with the reason: `dim_province` Type 2 (Type 1 on names and region), `dim_data_source` Type 1, the others Type 0.
 
 Steps 7 to 10 follow on stacked branches, each with its own pull request.
+
+## Step 7: Load and reconciliation (`feat/fact-load`)
+
+`src/load/load_facts.py` and notebook section 7 load the three facts into the step 5 DDL with surrogate key lookups (the province key is the version valid in the month; a failed lookup gets key 0): `fact_tourism` 14,476 rows, `fact_occupancy` 7,238, `fact_weather` 0 until the weather download.
+
+`recon_results`: 50 checks PASS, 3 INFO, 0 FAIL.
+
+* Row counts: 75,952 staging rows = 57,902 clean + 2 quarantined + 18,048 excluded; facts = 7,238 province months (x 2 visitor types).
+* Totals: visitors, revenue and guests equal the clean data; yearly visitors and revenue computed straight from `stg_tourism` equal the facts for every year 2019 to 2026; national revenue is within 0.1% of the MOTS grand total row in all 34 MOTS months.
+* Foreign keys: no orphans, `PRAGMA foreign_key_check` clean, no row uses an Unknown member except the rainfall band (INFO, no weather data yet).
+
+The first version of the raw source check failed for 2025 because it took each year from the latest file that contains the year; the 2026 file only repeats Jan to Oct 2025. The check now takes the latest file per month, the same rule as the transform, and passes. Every dimension and fact is exported to CSV in `data/warehouse/csv/`.

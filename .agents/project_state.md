@@ -62,6 +62,10 @@ Design in `design/star_schema.md`. Facts: `fact_tourism` (province x month x vis
 
 `dim_province` is SCD Type 2 on `is_secondary_city` and `promotion_status` (Type 1 on names and region), built by `src/model/scd_province.py` from `data/raw/policy/2018_2024_secondary_city_policy.csv` (compiled by hand from cited news reports; owner should verify). 188 rows (Unknown member plus 187): 22 main provinces with 1 version; 55 secondary provinces with 3 versions (secondary city from 2018, tax incentive 1 May to 30 Nov 2024, secondary city again from 1 Dec 2024). Every province has exactly one version for every month.
 
+## Load and reconciliation (step 7)
+
+`src/load/load_facts.py` loads `fact_tourism` (14,476 rows), `fact_occupancy` (7,238) and `fact_weather` (0 until the weather download) with surrogate key lookups (SCD Type 2 lookup for the province, Unknown = 0). `recon_results` has 50 PASS and 3 INFO checks: row counts from staging to facts, totals against clean data, yearly totals computed straight from staging, national monthly revenue within 0.1% of the MOTS grand total row, and no orphan foreign keys. The rainfall band is Unknown for every row until the weather data exists. CSV exports go to `data/warehouse/csv/`.
+
 ## Next step
 
 Steps 4, 5 and 6 are built on stacked branches `feat/transform`, `feat/dimensional-model` and `feat/scd-province`, each with a pull request the owner reviews before merging.
