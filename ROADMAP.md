@@ -14,7 +14,7 @@ Thai tourism and hotel occupancy, focused on the **Central Region** with the oth
   3. Does weather or rainfall affect visitor numbers and occupancy?
   4. Do long holidays and festivals really increase visitor numbers?
   5. How do government promoted secondary provinces grow compared with main provinces?
-- [ ] **2. Source profiling**: source inventory and data quality issue table
+- [x] **2. Source profiling**: source inventory and data quality issue table (outputs in `data/profiling/`)
 - [ ] **3. Extract to staging**: `stg_*` tables with `source_system`
 - [ ] **4. Transform and data quality**: at least 6 cleaning rules, DQ log and quarantine
 - [ ] **5. Dimensional design**: star schema, grain, data dictionary
