@@ -46,7 +46,9 @@ Outputs in `data/profiling/`. 22 checks across 6 DQ dimensions; key problems:
 * Kaggle vs MOTS for Jan and Feb 2023: 1,228 of 1,232 values differ (Kaggle holds earlier figures; MOTS holds revised ones). MOTS files agree with each other on overlapping years.
 * Holidays: 8 National Children's Day observances are not days off; 39 substitution days.
 
-Pending owner decisions: source of truth for Jan and Feb 2023, handling of negative values and zeros.
+**Decision:** MOTS revised figures are the source of truth from Jan 2023; Kaggle covers Jan 2019 to Dec 2022. Kaggle Jan and Feb 2023 values are logged for reconciliation only.
+
+Pending owner decisions: handling of negative values and zeros.
 
 ## Next step
 

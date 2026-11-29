@@ -15,3 +15,5 @@ Key findings:
 * Weather is still not downloaded.
 
 Decisions for the owner: the source of truth for January and February 2023, and how to handle negative values and zeros.
+
+**Decision (user):** MOTS revised figures are the source of truth from January 2023; Kaggle covers January 2019 to December 2022, and the Kaggle values for January and February 2023 are kept only for the reconciliation log.
