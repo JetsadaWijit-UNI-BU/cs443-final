@@ -37,6 +37,17 @@ Expected fact grain: province x month x visitor type (Thai, foreign), about 14,4
 
 * The cloud container cannot reach data.go.th, mots.go.th or open-meteo.com; PyPI works. The owner downloads blocked sources manually.
 
+## Source profiling findings (step 2)
+
+Outputs in `data/profiling/`. 22 checks across 6 DQ dimensions; key problems:
+
+* Kaggle: trailing spaces in English names (30,400 rows), 2 negative values (Nakhon Pathom revenue_foreign = -4,250 in Jul and Aug 2021), 1,648 zeros (COVID 19).
+* MOTS: subtotal rows mixed with provinces, two misspelled provinces (ประจวบศิรีขันธ์, ศรีษะเกษ), revenue in million baht, Buddhist Era sheet names, 2026 Apr to Oct preliminary.
+* Kaggle vs MOTS for Jan and Feb 2023: 1,228 of 1,232 values differ (Kaggle holds earlier figures; MOTS holds revised ones). MOTS files agree with each other on overlapping years.
+* Holidays: 8 National Children's Day observances are not days off; 39 substitution days.
+
+Pending owner decisions: source of truth for Jan and Feb 2023, handling of negative values and zeros.
+
 ## Next step
 
-Step 2, Source Profiling, on a new branch from `master`. Ask the owner before starting.
+Owner reviews the profiling results and decides the open questions, then step 3, Extract to Staging, on a new branch from `master`.
