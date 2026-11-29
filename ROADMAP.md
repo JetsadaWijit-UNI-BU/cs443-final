@@ -22,7 +22,7 @@ Thai tourism and hotel occupancy, focused on the **Central Region** with the oth
 - [x] **7. Load and reconciliation**: DDL, row count, totals and foreign key checks (`src/load/`, notebook section 7)
 - [x] **8. Data mart and aggregate**: at least one view and one aggregate table (`src/mart/`, notebook section 8)
 - [x] **9. OLAP queries**: at least 8 queries with roll up, drill down, slice, dice, pivot and a window function (10 queries in `src/olap/`, notebook section 9)
-- [ ] **10. Dashboard and insight**: KPIs, at least 5 charts, a filter, insights and recommendations
+- [x] **10. Dashboard and insight**: KPIs, at least 5 charts, a filter, insights and recommendations (`dashboard/tourism_dashboard.html`, 7 charts and 4 filters, notebook section 10)
 
 ## Data Collection
 
@@ -38,6 +38,6 @@ Thai tourism and hotel occupancy, focused on the **Central Region** with the oth
 - [ ] Raw data with README of sources
 - [ ] Database file and CSV of every fact and dimension table
 - [ ] Code that runs end to end with Run All
-- [ ] Dashboard
+- [x] Dashboard
 - [ ] AI usage log (in `docs/contents/{n}/`)
 - [ ] Presentation video, 5 to 10 minutes

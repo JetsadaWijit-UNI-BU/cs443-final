@@ -15,6 +15,8 @@ Repository for the **CS443 Data Warehousing** final project: a mini data warehou
 | `src/load/` | Fact load, reconciliation and CSV export |
 | `src/mart/` | Data mart views and aggregate tables |
 | `src/olap/` | OLAP queries with interpretations |
+| `src/dashboard/` | Builds the HTML dashboard with KPIs, charts, filters and insights |
+| `dashboard/` | Generated dashboard `tourism_dashboard.html`; open it in a browser |
 | `design/` | Star schema design, bus matrix and data dictionary |
 | `src/config.py` | Shared paths and the analysis window |
 | `data/raw/` | Raw files exactly as downloaded; sources, licenses and known issues in [`data/raw/README.md`](data/raw/README.md) |
@@ -41,6 +43,7 @@ python -m src.model.scd_province       # dim_province as SCD Type 2
 python -m src.load.load_facts          # facts, recon_results and CSV export to data/warehouse/csv/
 python -m src.mart.build_mart          # mart_* views and agg_* tables
 python -m src.olap.queries             # OLAP query results and interpretations
+python -m src.dashboard.build_dashboard # dashboard/tourism_dashboard.html
 ```
 
 Then open `src/pipeline.ipynb` and choose **Run All**.
