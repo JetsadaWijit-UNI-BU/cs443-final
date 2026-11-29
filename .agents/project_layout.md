@@ -20,4 +20,4 @@ description: Where code, data, docs and the final report live
 
 Python dependencies are listed in `requirements.txt`.
 
-**Keep in sync:** when a function in a `.py` file changes, update the same function in `src/pipeline.ipynb` in the same commit, and the other way round.
+**Keep in sync:** when a function in a `.py` file changes, update the same function in `src/pipeline.ipynb` in the same commit, and the other way round. The full notebook rules are in `.agents/notebook.md`.
