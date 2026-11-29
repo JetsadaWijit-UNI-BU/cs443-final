@@ -50,7 +50,7 @@ All three give the same revenue total (15.55 trillion baht over Jan 2019 to Oct 
 
 ## Step 10: Dashboard and insight (`feat/dashboard`)
 
-`src/dashboard/build_dashboard.py` and notebook section 10 build `dashboard/tourism_dashboard.html`, one self contained page (Plotly from cdnjs, province x month rows embedded as JSON) with:
+`src/dashboard/build_dashboard.py` and notebook section 10 build `dashboard/tourism_dashboard.html`, one self contained page (Plotly.js and the province x month rows are both embedded, so it opens offline) with:
 
 - **5 KPIs**: revenue, growth over the same months of the previous year, visitors, average hotel occupancy, foreign share of revenue
 - **7 charts**: revenue by province and growth by province (Q1), monthly revenue with the COVID period shaded (Q1), occupancy month x year heatmap (Q2), occupancy by season (Q3), Thai visitor index by long weekends (Q4), secondary vs main provinces indexed to 2019 with the 2024 incentive shaded (Q5)
@@ -58,3 +58,5 @@ All three give the same revenue total (15.55 trillion baht over Jan 2019 to Oct 
 - **6 insights with recommendations**, computed from the warehouse so the numbers always match
 
 The palette (blue and orange, sequential blue for the heatmap) passes the colorblind and contrast checks in light and dark mode. The page was checked at desktop and phone width in both themes with no script errors. Run All passes from `src/` and from an empty folder.
+
+The first version loaded Plotly from cdnjs, so the charts stayed empty when the page was opened without internet access or in a viewer that blocks outside scripts. Plotly.js is now inlined from the `plotly` Python package (added to `requirements.txt` and the notebook setup), and the page shows a message instead of empty boxes if Plotly is ever missing. The file is about 5 MB.
