@@ -31,6 +31,21 @@ The sources are monthly per province, so this is the most detailed (atomic) grai
 | `dim_rainfall_band` | rain band | Unknown, Dry (< 50 mm), Moderate (50 to 150), Wet (150 to 300), Very wet (>= 300) per month (Q3) |
 | `dim_data_quality` | flag combination | Junk dimension: zero, preliminary, total mismatch |
 
+### Surrogate keys and Unknown members
+
+Every dimension has an integer surrogate key and an **Unknown** row with key 0 (`dim_date` 0, `dim_province` 0, `dim_visitor_type` 0, `dim_data_source` 0, `dim_rainfall_band` 0, `dim_data_quality` 0). When a fact row's lookup fails, it points to key 0 instead of being dropped or breaking a foreign key, and reconciliation counts how many rows use it.
+
+### SCD type of every dimension
+
+| Dimension | SCD type | Reason |
+|---|---|---|
+| `dim_date` | Type 0 (fixed) | A calendar month never changes |
+| `dim_province` | **Type 2** on `is_secondary_city`, `promotion_status`; Type 1 on names and region | Promotion status changes over time and Q5 must compare provinces under the status in force at the time; name and region fixes are corrections that need no history |
+| `dim_visitor_type` | Type 0 | Thai and foreign are fixed categories |
+| `dim_data_source` | Type 1 | A label correction should apply to all history; each file and status is its own row anyway |
+| `dim_rainfall_band` | Type 0 | Thresholds are fixed by design; changing them means rebuilding the facts |
+| `dim_data_quality` | Type 0 | Junk dimension of every flag combination, never changes |
+
 ## 4. Facts (measures)
 
 | Measure | Fact table | Additivity |

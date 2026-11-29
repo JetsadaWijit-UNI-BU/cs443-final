@@ -22,6 +22,9 @@ TYPE1_COLUMNS = ["province_thai", "region_eng", "region_thai", "is_bangkok"]
 OPEN_END = "9999-12-31"
 DIM_PROVINCE_COLS = ["province_key", "province_eng", *TYPE1_COLUMNS[:3], "is_bangkok", *SCD2_COLUMNS,
                      "effective_from", "effective_to", "is_current", "version"]
+UNKNOWN_PROVINCE = {"province_key": 0, "province_eng": "Unknown", "province_thai": "ไม่ทราบ", "region_eng": "unknown",
+                    "region_thai": "ไม่ทราบ", "is_bangkok": 0, "is_secondary_city": 0, "promotion_status": "unknown",
+                    "effective_from": "1900-01-01", "effective_to": OPEN_END, "is_current": 1, "version": 0}
 
 
 def clean_policy(stg: pd.DataFrame) -> pd.DataFrame:
@@ -89,6 +92,7 @@ def build_dim_province(provinces: pd.DataFrame, policy: pd.DataFrame) -> pd.Data
     dim = pd.DataFrame(columns=DIM_PROVINCE_COLS)
     for as_of in change_dates(policy):
         dim = apply_scd2(dim, policy_snapshot(provinces, policy, as_of), as_of)
+    dim = pd.concat([pd.DataFrame([UNKNOWN_PROVINCE]), dim], ignore_index=True)  # Unknown member, key 0
     dim = dim.astype({"province_key": int, "is_bangkok": int, "is_secondary_city": int, "is_current": int, "version": int})
     return dim.sort_values("province_key").reset_index(drop=True)
 
@@ -109,6 +113,6 @@ def main() -> pd.DataFrame:
 
 if __name__ == "__main__":
     out = main()
-    print(f"dim_province: {len(out)} rows, {out['province_eng'].nunique()} provinces, {out['is_current'].sum()} current")
+    print(f"dim_province: {len(out)} rows including Unknown, {out['is_current'].sum()} current")
     print(out.groupby(["effective_from", "effective_to", "promotion_status"]).size().to_string())
     print(out[out["province_eng"] == "Lopburi"].to_string(index=False))

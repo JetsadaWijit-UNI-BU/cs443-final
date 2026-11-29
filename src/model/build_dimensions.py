@@ -27,6 +27,25 @@ VISITOR_TYPES = [(1, "THAI", "Thai visitors", "นักท่องเที่
                  (2, "FOREIGN", "Foreign visitors", "นักท่องเที่ยวชาวต่างชาติ")]
 STATUS_LABELS = {"F": "Kaggle published figure", "R": "MOTS revised figure", "P": "MOTS preliminary figure"}
 
+# Unknown member (surrogate key 0) of each dimension: a fact row whose lookup
+# fails points here instead of being dropped or breaking a foreign key.
+UNKNOWN_ROWS = {
+    "dim_date": {"date_key": 0, "month_start_date": "unknown", "year": 0, "year_be": 0, "quarter": 0,
+                 "month_no": 0, "month_name_en": "Unknown", "month_name_th": "Unknown", "year_month": "unknown",
+                 "tmd_season": "unknown", "covid_phase": "unknown", "is_covid_period": 0, "holiday_count": 0,
+                 "holiday_weekdays": 0, "days_off": 0, "long_weekend_count": 0, "holiday_names": None},
+    "dim_visitor_type": {"visitor_type_key": 0, "visitor_type_code": "UNKNOWN", "visitor_type_en": "Unknown",
+                         "visitor_type_th": "ไม่ทราบ"},
+    "dim_data_source": {"source_key": 0, "source_system": "UNKNOWN", "source_file": "unknown",
+                        "data_status": "U", "status_label": "Unknown"},
+    "dim_data_quality": {"dq_key": 0, "is_zero": -1, "is_preliminary": -1, "is_total_mismatch": -1, "dq_label": "Unknown"},
+}
+
+
+def with_unknown(name: str, df: pd.DataFrame) -> pd.DataFrame:
+    """Put the Unknown member (key 0) first."""
+    return pd.concat([pd.DataFrame([UNKNOWN_ROWS[name]]), df], ignore_index=True)
+
 
 def build_dim_date(holidays: pd.DataFrame) -> pd.DataFrame:
     days = pd.DataFrame({"day": pd.date_range(f"{START_YEAR}-01-01", f"{END_YEAR}-12-31", freq="D")})
@@ -125,6 +144,7 @@ def run_dimensions() -> dict[str, pd.DataFrame]:
             "dim_rainfall_band": build_dim_rainfall_band(),
             "dim_data_quality": build_dim_data_quality(),
         }
+        dims = {name: (with_unknown(name, df) if name in UNKNOWN_ROWS else df) for name, df in dims.items()}
         for name, df in dims.items():
             df.to_sql(name, conn, if_exists="append", index=False)  # keep the DDL types and keys
         dictionary = data_dictionary()
