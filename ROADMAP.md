@@ -20,7 +20,7 @@ Thai tourism and hotel occupancy, focused on the **Central Region** with the oth
 - [x] **5. Dimensional design**: star schema, grain, data dictionary (`design/`, `src/model/`, notebook section 5)
 - [x] **6. Slowly changing dimension**: at least one SCD Type 2 dimension (`dim_province`, notebook section 6)
 - [x] **7. Load and reconciliation**: DDL, row count, totals and foreign key checks (`src/load/`, notebook section 7)
-- [ ] **8. Data mart and aggregate**: at least one view and one aggregate table
+- [x] **8. Data mart and aggregate**: at least one view and one aggregate table (`src/mart/`, notebook section 8)
 - [ ] **9. OLAP queries**: at least 8 queries with roll up, drill down, slice, dice, pivot and a window function
 - [ ] **10. Dashboard and insight**: KPIs, at least 5 charts, a filter, insights and recommendations
 
