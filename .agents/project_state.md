@@ -54,6 +54,10 @@ Outputs in `data/profiling/`. 22 checks across 6 DQ dimensions; key problems:
 
 14 rules in `src/transform/clean.py`, logged in `dq_log`. `clean_tourism` has 57,902 rows (77 provinces x 94 months x 8 variables, minus 2 quarantined). Kaggle puts Sisaket in the south, so regions come from the MOTS regional grouping (central 18 including Bangkok and the west, east 8, north 17, northeast 20, south 14).
 
+## Dimensional design (step 5)
+
+Design in `design/star_schema.md`. Facts: `fact_tourism` (province x month x visitor type, 14,476 rows), `fact_occupancy` and `fact_weather` (province x month). Dimensions: `dim_date` (month grain with season, COVID phase, holidays, long weekends), `dim_province` (SCD Type 2), `dim_visitor_type`, `dim_data_source`, `dim_rainfall_band`, `dim_data_quality` (junk). DDL and data dictionary in `src/model/schema.py`; facts are loaded in step 7.
+
 ## Next step
 
 Steps 4, 5 and 6 are built on stacked branches `feat/transform`, `feat/dimensional-model` and `feat/scd-province`, each with a pull request the owner reviews before merging.

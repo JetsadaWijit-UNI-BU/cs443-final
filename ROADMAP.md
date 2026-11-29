@@ -17,7 +17,7 @@ Thai tourism and hotel occupancy, focused on the **Central Region** with the oth
 - [x] **2. Source profiling**: source inventory and data quality issue table (outputs in `data/profiling/`)
 - [x] **3. Extract to staging**: `stg_*` tables with `source_system` (`src/staging/`, notebook section 3)
 - [x] **4. Transform and data quality**: at least 6 cleaning rules, DQ log and quarantine (14 rules in `src/transform/`, notebook section 4)
-- [ ] **5. Dimensional design**: star schema, grain, data dictionary
+- [x] **5. Dimensional design**: star schema, grain, data dictionary (`design/`, `src/model/`, notebook section 5)
 - [ ] **6. Slowly changing dimension**: at least one SCD Type 2 dimension
 - [ ] **7. Load and reconciliation**: DDL, row count, totals and foreign key checks
 - [ ] **8. Data mart and aggregate**: at least one view and one aggregate table

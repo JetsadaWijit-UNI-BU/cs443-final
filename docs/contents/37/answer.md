@@ -24,3 +24,21 @@ The three steps are built on stacked branches, one pull request each, none merge
 | DQ14 holiday observances and substitutions | Accuracy | 47 | flagged |
 
 `clean_tourism` has 57,902 rows (77 provinces x 94 months, Jan 2019 to Oct 2026, x 8 variables, minus the 2 quarantined values). The COVID 19 period is Mar 2020 to Sep 2022 (emergency decree start to end). Notebook Run All passes from `src/` and alone in an empty folder.
+
+## Step 5: Dimensional design (`feat/dimensional-model`)
+
+`design/star_schema.md` records Kimball's four steps, the grain, the bus matrix and an ER diagram. `src/model/schema.py` holds the DDL (primary and foreign keys) and the data dictionary (71 columns, also saved as `meta_data_dictionary` and generated into `design/data_dictionary.md`). Notebook section 5 creates the schema and fills the dimensions that do not change.
+
+| Table | Grain | Rows now |
+|---|---|---|
+| `fact_tourism` | province x month x visitor type | loaded in step 7 (14,476) |
+| `fact_occupancy` | province x month | loaded in step 7 (7,238) |
+| `fact_weather` | province x month | after the weather download |
+| `dim_date` | month, 2019 to 2026 | 96 |
+| `dim_province` | province version (SCD Type 2) | step 6 |
+| `dim_visitor_type` | Thai, foreign | 2 |
+| `dim_data_source` | file and status | 5 |
+| `dim_rainfall_band` | rain band | 5 |
+| `dim_data_quality` | flag combination (junk) | 8 |
+
+Occupancy is not split by visitor type, so it has its own fact table instead of being repeated on each visitor type row. Choices for the owner to review are listed at the end of the design file.
