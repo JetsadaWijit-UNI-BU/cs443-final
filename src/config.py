@@ -17,3 +17,10 @@ KAGGLE_FILE = KAGGLE_DIR / "2019_2023_domestic_tourism_v2.csv"
 START_DATE = "2019-01-01"
 END_DATE = "2026-10-31"
 START_YEAR, END_YEAR = 2019, 2026
+
+# Source of truth per period (decided after profiling): Kaggle until Dec 2022,
+# MOTS revised figures from Jan 2023.
+MOTS_FROM = "2023-01-01"
+
+# COVID 19 period: from the emergency decree (Mar 2020) until it ended (30 Sep 2022).
+COVID_START, COVID_END = "2020-03-01", "2022-09-30"
