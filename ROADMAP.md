@@ -39,5 +39,5 @@ Thai tourism and hotel occupancy, focused on the **Central Region** with the oth
 - [ ] Database file and CSV of every fact and dimension table
 - [ ] Code that runs end to end with Run All
 - [x] Dashboard
-- [ ] AI usage log (in `docs/contents/{n}/`)
+- [ ] AI usage log (in `docs/agents-log/contents/{n}/`)
 - [ ] Presentation video, 5 to 10 minutes

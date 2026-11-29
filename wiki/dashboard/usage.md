@@ -2,7 +2,7 @@
 
 ## Open it
 
-Open `docs/index.html` and choose the **Dashboard** card, or open `docs/dashboard/index.html` directly in any web browser. It works offline: the data and the charting library (`plotly.min.js`) are in the same folder, so keep the four files together. The navigation bar at the top switches to the **Agents Log** or back to the entry page.
+Open `docs/index.html` and choose the **Dashboard** card, or open `docs/dashboard/index.html` directly in any web browser. It works offline: the data is inside `index.html`, and its styles and scripts (including the charting library `plotly.min.js`) are in `docs/css/` and `docs/scripts/`, so keep the `docs/` folder together. The navigation bar at the top switches to the **Agents Log** or back to the entry page.
 
 ## Filters
 
