@@ -60,3 +60,5 @@ All three give the same revenue total (15.55 trillion baht over Jan 2019 to Oct 
 The palette (blue and orange, sequential blue for the heatmap) passes the colorblind and contrast checks in light and dark mode. The page was checked at desktop and phone width in both themes with no script errors. Run All passes from `src/` and from an empty folder.
 
 The first version loaded Plotly from cdnjs, so the charts stayed empty when the page was opened without internet access or in a viewer that blocks outside scripts. Plotly.js is now inlined from the `plotly` Python package (added to `requirements.txt` and the notebook setup), and the page shows a message instead of empty boxes if Plotly is ever missing. The file is about 5 MB.
+
+Owner follow up: the dashboard is now split into `dashboard/index.html` (layout, insights and the data as JSON), `dashboard/style.css` and `dashboard/script.js`, and `tourism_dashboard.html` is deleted. `plotly.min.js` sits next to them (copied from the `plotly` Python package) so the page still opens offline. The module keeps the CSS and JS as strings so the standalone notebook can write all files; its preview inlines them into one iframe.
