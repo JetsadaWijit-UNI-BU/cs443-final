@@ -12,7 +12,8 @@ POLICY_DIR = RAW_DIR / "policy"
 WAREHOUSE_DIR = DATA_DIR / "warehouse"
 DB_PATH = WAREHOUSE_DIR / "tourism_dw.db"
 CSV_DIR = WAREHOUSE_DIR / "csv"
-DASHBOARD_DIR = ROOT / "docs" / "dashboard"
+DOCS_DIR = ROOT / "docs"
+DASHBOARD_DIR = DOCS_DIR / "dashboard"
 
 KAGGLE_FILE = KAGGLE_DIR / "2019_2023_domestic_tourism_v2.csv"
 

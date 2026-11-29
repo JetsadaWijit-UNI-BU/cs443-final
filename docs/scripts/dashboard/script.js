@@ -95,7 +95,7 @@ function provinceCharts({cur, prev, upTo, period}) {
   const sel = n => state.province === "all" || n === state.province;
   $("c1-sub").textContent = `Q1 · billion baht, ${period}, top ${Math.min(15, rows.length)} of ${rows.length} provinces`;
   draw("c1", [{type: "bar", orientation: "h", y: top.map(r => r.name), x: top.map(r => r.rev / 1000),
-    marker: {color: top.map(r => sel(r.name) ? css("--s1") : css("--muted")), line: {color: css("--surface"), width: 2}},
+    marker: {color: top.map(r => sel(r.name) ? css("--s1") : css("--bar-muted")), line: {color: css("--surface"), width: 2}},
     text: top.map(r => fmt(r.rev / 1000, 1)), textposition: "outside", cliponaxis: false, textfont: {color: css("--ink-2")},
     hovertemplate: "<b>%{y}</b><br>Revenue %{x:,.2f} bn baht<extra></extra>"}],
     {xaxis: {...layout().xaxis, title: {text: "billion baht"}}, margin: {l: 120, r: 40, t: 8, b: 40}});
@@ -103,7 +103,7 @@ function provinceCharts({cur, prev, upTo, period}) {
   const g = rows.filter(r => r.growth != null).sort((a, b) => b.growth - a.growth).slice(0, 15).reverse();
   $("c2-sub").textContent = `Q1 · % change of ${period} over the same months of ${state.year - 1}, top ${g.length} by growth`;
   draw("c2", [{type: "bar", orientation: "h", y: g.map(r => r.name), x: g.map(r => r.growth),
-    marker: {color: g.map(r => !sel(r.name) ? css("--muted") : r.growth >= 0 ? css("--s1") : css("--down")), line: {color: css("--surface"), width: 2}},
+    marker: {color: g.map(r => !sel(r.name) ? css("--bar-muted") : r.growth >= 0 ? css("--s1") : css("--down")), line: {color: css("--surface"), width: 2}},
     text: g.map(r => (r.growth >= 0 ? "+" : "") + fmt(r.growth, 1) + "%"), textposition: "outside", cliponaxis: false, textfont: {color: css("--ink-2")},
     hovertemplate: "<b>%{y}</b><br>Growth %{x:+.1f}%<extra></extra>"}],
     {xaxis: {...layout().xaxis, title: {text: "% growth"}, ticksuffix: "%"}, margin: {l: 120, r: 48, t: 8, b: 40}});

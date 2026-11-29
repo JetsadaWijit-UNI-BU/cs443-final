@@ -16,8 +16,9 @@
   --space: clamp(1rem, 2.5vw, 1.5rem);
   --max: 64rem;
 }
+/* Dark mode follows the system unless a page sets data-theme (the dashboard has a theme switch). */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #11141a;
     --surface: #1a1f27;
     --text: #e6e9ef;
@@ -29,6 +30,18 @@
     --agent-soft: #17302a;
     --shadow: none;
   }
+}
+:root[data-theme="dark"] {
+  --bg: #11141a;
+  --surface: #1a1f27;
+  --text: #e6e9ef;
+  --muted: #9aa3b2;
+  --border: #2a313c;
+  --accent: #7aa7ff;
+  --accent-soft: #1d2a44;
+  --agent: #5fd39b;
+  --agent-soft: #17302a;
+  --shadow: none;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }

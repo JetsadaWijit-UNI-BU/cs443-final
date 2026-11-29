@@ -1,6 +1,6 @@
 # Browse the AI Usage Log
 
-Every prompt given to the AI assistant and its answer is recorded in `docs/contents/{n}/prompt.md` and `docs/contents/{n}/answer.md`. This log is the AI usage log required in the report appendix.
+Every prompt given to the AI assistant and its answer is recorded in `docs/agents-log/contents/{n}/prompt.md` and `docs/agents-log/contents/{n}/answer.md`. This log is the AI usage log required in the report appendix.
 
 ## View it in a browser
 
