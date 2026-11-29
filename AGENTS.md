@@ -18,7 +18,7 @@ Each instruction file in `.agents/` covers exactly one responsibility. Read `INS
 | 3 | Naming | `.agents/naming.md` | No dashes in file names and identifiers, raw data file names | Creating or renaming a file, folder, variable or table | Naming a branch (see Branching) |
 | 4 | Prompt Logging | `.agents/prompt_logging.md` | AI usage log of every prompt and answer in `docs/contents/{n}/` | The owner sends a new prompt, or a decision is made | Automated notifications with no owner input |
 | 5 | Docs Web View | `.agents/docs_web_view.md` | Files and style of the docs site that renders the log | Editing anything under `docs/` except log contents | Only adding a log folder to `docs/contents/` |
-| 6 | Branching | `.agents/branching.md` | Branch naming, one task per branch, stacking, forbidden prefixes | Starting a task, creating or deleting a branch | Working on an existing correctly named branch |
+| 6 | Branching | `.agents/branching.md` | Branch naming, one task per branch, branch scope, stacking, forbidden prefixes | Starting a task, creating or deleting a branch, or before committing work that may be outside the current branch's scope | Read only work with no commit |
 | 7 | Commits | `.agents/commits.md` | Conventional Commit format and granularity | Writing any commit or squash merge message | Read only work with no commit |
 | 8 | Pull Requests | `.agents/pull_requests.md` | PR titles, owner approval, squash merge, stacked merges | Opening, updating or merging a pull request | Local work that is not ready for a pull request |
 | 9 | Project Layout | `.agents/project_layout.md` | Where code, data, docs and the final report live | Adding code, data or docs, or creating `report.html` | Editing an existing file in place |
