@@ -7,7 +7,7 @@
 1. Open `src/pipeline.ipynb` in Jupyter or VS Code.
 2. Choose **Run All**.
 
-The notebook finds the repository root, so outputs go to `data/` and `dashboard/` in the repository.
+The notebook finds the repository root, so outputs go to `data/` and `docs/dashboard/` in the repository.
 
 ## On Google Colab or in an empty folder
 
@@ -21,7 +21,7 @@ The first code cell installs missing packages and downloads every file under `da
 | Profiling tables | `data/profiling/` |
 | SQLite warehouse | `data/warehouse/tourism_dw.db` |
 | CSV of every fact and dimension | `data/warehouse/csv/` |
-| Dashboard | `dashboard/index.html` |
+| Dashboard | `docs/dashboard/index.html` |
 
 ## Sections
 

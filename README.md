@@ -7,8 +7,7 @@ Final project for **CS443 Data Warehousing**: a mini data warehouse built from p
 * **Data:** Kaggle domestic tourism (2019 to 2022) and Ministry of Tourism and Sports figures (2023 to October 2026) for all 77 provinces, Thai public holidays, and the secondary tourism cities policy.
 * **Warehouse:** a SQLite star schema with three facts (tourism, occupancy, weather), six dimensions with Unknown members, and a province dimension kept as SCD Type 2.
 * **Pipeline:** `src/pipeline.ipynb` runs all 10 steps with Run All, from staging and data quality rules to reconciliation, a data mart, OLAP queries and the dashboard. It runs on its own, including on Google Colab.
-* **Dashboard:** `dashboard/index.html` with KPIs, seven charts, four filters, and insights with recommendations.
-* **AI usage log:** every prompt and answer, in `docs/`.
+* **Docs site:** `docs/index.html` links the **Dashboard** (`docs/dashboard/`: KPIs, seven charts, four filters, and insights with recommendations) and the **Agents Log** (`docs/agents-log/`: every prompt and answer), with a navigation bar on every page.
 
 Progress and deliverables are tracked in [`ROADMAP.md`](ROADMAP.md).
 

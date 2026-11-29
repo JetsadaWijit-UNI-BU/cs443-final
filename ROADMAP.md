@@ -22,7 +22,7 @@ Thai tourism and hotel occupancy, focused on the **Central Region** with the oth
 - [x] **7. Load and reconciliation**: DDL, row count, totals and foreign key checks (`src/load/`, notebook section 7)
 - [x] **8. Data mart and aggregate**: at least one view and one aggregate table (`src/mart/`, notebook section 8)
 - [x] **9. OLAP queries**: at least 8 queries with roll up, drill down, slice, dice, pivot and a window function (10 queries in `src/olap/`, notebook section 9)
-- [x] **10. Dashboard and insight**: KPIs, at least 5 charts, a filter, insights and recommendations (`dashboard/index.html`, 7 charts and 4 filters, notebook section 10)
+- [x] **10. Dashboard and insight**: KPIs, at least 5 charts, a filter, insights and recommendations (`docs/dashboard/index.html`, 7 charts and 4 filters, notebook section 10)
 
 ## Data Collection
 

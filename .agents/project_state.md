@@ -76,7 +76,7 @@ Design in `design/star_schema.md`. Facts: `fact_tourism` (province x month x vis
 
 ## Dashboard and insight (step 10)
 
-`src/dashboard/build_dashboard.py` writes `dashboard/` (`index.html`, `style.css`, `script.js`, `plotly.min.js`): 5 KPI tiles, 7 charts (revenue and growth by province, monthly revenue, occupancy heatmap, occupancy by season, long weekend visitor index, secondary vs main indexed to 2019), filters for region, province, visitor type and year, a table view, and 6 insight cards with recommendations whose numbers are computed from the warehouse. Default view: Central Region, 2025. Q3 uses the TMD season until the weather data is loaded.
+`src/dashboard/build_dashboard.py` writes `docs/dashboard/` (`index.html`, `style.css`, `script.js`, `plotly.min.js`): 5 KPI tiles, 7 charts (revenue and growth by province, monthly revenue, occupancy heatmap, occupancy by season, long weekend visitor index, secondary vs main indexed to 2019), filters for region, province, visitor type and year, a table view, and 6 insight cards with recommendations whose numbers are computed from the warehouse. Default view: Central Region, 2025. Q3 uses the TMD season until the weather data is loaded.
 
 ## Next step
 
