@@ -2,8 +2,9 @@
 
 Builds one self contained HTML dashboard from the data mart:
     dashboard/tourism_dashboard.html
-The page embeds the province x month rows as JSON and draws every chart in the
-browser with Plotly (loaded from cdnjs), so it opens from a file with no server.
+The page embeds the province x month rows as JSON and Plotly.js itself (taken
+from the plotly Python package), so it opens from a file with no server and no
+internet access.
     KPIs     revenue, growth over the same months of the previous year,
              visitors, average hotel occupancy, foreign share of revenue
     Charts   1 revenue by province (Q1)       2 revenue growth by province (Q1)
@@ -16,13 +17,14 @@ numbers always match the warehouse.
 """
 import json
 import sqlite3
+from pathlib import Path
 
 import pandas as pd
+import plotly
 
 from src.config import DASHBOARD_DIR, DB_PATH
 
 DASHBOARD_FILE = DASHBOARD_DIR / "tourism_dashboard.html"
-PLOTLY_URL = "https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly.min.js"
 FULL_YEAR = 2025  # last complete year; 2026 has data to October only
 
 ROWS_SQL = """
@@ -185,7 +187,7 @@ HTML_TEMPLATE = r"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thai Tourism Dashboard</title>
-<script src="__PLOTLY_URL__"></script>
+<script>__PLOTLY_JS__</script>
 <style>
 :root {
   color-scheme: light;
@@ -300,6 +302,10 @@ footer { margin-top: 32px; color: var(--ink-2); font-size: 0.85rem; }
 </div>
 
 <script>
+if (typeof Plotly === "undefined") {
+  document.querySelectorAll(".plot").forEach(el => el.textContent = "Plotly could not be loaded, so the charts cannot be drawn.");
+  throw new Error("Plotly is missing");
+}
 const DATA = __DATA__;
 const $ = id => document.getElementById(id);
 const P = DATA.provinces, M = DATA.months, R = DATA.rows, N = R.p.length;
@@ -524,14 +530,20 @@ render();
 """
 
 
+def plotly_js() -> str:
+    """The Plotly.js bundle shipped inside the plotly Python package, safe to inline."""
+    path = Path(plotly.__file__).parent / "package_data" / "plotly.min.js"
+    return path.read_text(encoding="utf-8").replace("</script", "<\\/script")
+
+
 def render_html(payload: dict, cards: list[dict]) -> str:
     insights = "\n".join(
         f'<article class="card"><span class="tag">{c["q"]}</span><h3>{c["title"]}</h3>'
         f'<p>{c["text"]}</p><p class="action"><b>Recommendation:</b> {c["action"]}</p></article>'
         for c in cards)
-    return (HTML_TEMPLATE.replace("__PLOTLY_URL__", PLOTLY_URL)
-            .replace("__INSIGHTS__", insights)
+    page = (HTML_TEMPLATE.replace("__INSIGHTS__", insights)
             .replace("__DATA__", json.dumps(payload, separators=(",", ":"))))
+    return page.replace("__PLOTLY_JS__", plotly_js())  # last, so the bundle is never searched for placeholders
 
 
 def run_dashboard() -> dict:

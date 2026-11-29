@@ -3,3 +3,4 @@ openpyxl>=3.1
 pyarrow>=14.0
 requests>=2.31
 holidays>=0.60
+plotly>=5.24
