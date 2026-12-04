@@ -15,3 +15,5 @@ Human documentation for the Thai Tourism Mini Data Warehouse. Each page covers o
 | Warehouse | [Query the warehouse](warehouse/querying.md) | Open the SQLite database and the CSV exports |
 | Dashboard | [Use the dashboard](dashboard/usage.md) | Open the dashboard, use its filters and read its charts |
 | Usage log | [Browse the AI usage log](usage_log/browsing.md) | View the prompt and answer log in a browser |
+| Presentation | [Script (English)](presentation/scripts/en_us.md) | What to show and say for each notebook cell, with a 5 to 10 minute version for the video |
+| Presentation | [Script (Thai)](presentation/scripts/th_th.md) | The same presentation script in Thai |
