@@ -9,7 +9,7 @@ description: How to write and maintain the human documentation in wiki/ and keep
 
 ## Layout
 
-* One page per topic (single responsibility): `wiki/{section}/{page}.md`. Sections today: `getting_started`, `repository`, `data`, `warehouse`, `dashboard`, `usage_log`.
+* One page per topic (single responsibility): `wiki/{section}/{page}.md`. Sections today: `getting_started`, `repository`, `data`, `warehouse`, `dashboard`, `usage_log`, `presentation`.
 * Folder and file names are lower case snake_case with no dashes (see `.agents/naming.md`), for example `wiki/data/weather_download.md`.
 * `wiki/README.md` is the wiki index: one table row per page with its section, a link and one line on what it explains.
 * Split a page that starts covering two topics. Add a new section only when no existing section fits.
@@ -21,7 +21,7 @@ description: How to write and maintain the human documentation in wiki/ and keep
 
 ## Writing a page
 
-* English, plain and short. Start with a `#` title, then what the reader needs to do or know. Use tables for lists of files, tables or options and fenced code blocks for commands.
+* English, plain and short. Exception: the owner may ask for a Thai version of a page; name each language version by its locale, for example `presentation/scripts/en_us.md` and `th_th.md`. Start with a `#` title, then what the reader needs to do or know. Use tables for lists of files, tables or options and fenced code blocks for commands.
 * Every fact must match the repository: run the command, read the code or query the warehouse before writing a number, path or table name. Give the build date with row counts.
 * Link instead of copying: point to `design/`, `data/raw/README.md`, `ROADMAP.md` or another wiki page rather than repeating their content. Use relative links.
 
@@ -47,3 +47,4 @@ Update the matching page in the same branch whenever a change affects what it de
 | Schema, fact or dimension change | `warehouse/star_schema.md`, `warehouse/querying.md` |
 | Dashboard filters, charts or files | `dashboard/usage.md` |
 | Docs site usage | `usage_log/browsing.md` |
+| Notebook cells added, removed or reordered | `presentation/scripts/en_us.md`, `presentation/scripts/th_th.md` |

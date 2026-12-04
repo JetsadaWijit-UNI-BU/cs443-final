@@ -27,6 +27,8 @@ Progress and deliverables are tracked in [`ROADMAP.md`](ROADMAP.md).
 | Query the warehouse | [`wiki/warehouse/querying.md`](wiki/warehouse/querying.md) |
 | Use the dashboard | [`wiki/dashboard/usage.md`](wiki/dashboard/usage.md) |
 | Browse the AI usage log | [`wiki/usage_log/browsing.md`](wiki/usage_log/browsing.md) |
+| Presentation script (English) | [`wiki/presentation/scripts/en_us.md`](wiki/presentation/scripts/en_us.md) |
+| Presentation script (Thai) | [`wiki/presentation/scripts/th_th.md`](wiki/presentation/scripts/th_th.md) |
 
 ## License
 
