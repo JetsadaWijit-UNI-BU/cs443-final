@@ -11,7 +11,7 @@ Thailand domestic tourism statistics by province and month, January 2019 to Febr
 | `2019_2023_domestic_tourism_v1.csv` / `.parquet` | `thailand_domestic_tourism_2019_2023` | Revenue variables mislabelled as `net_profit_*`, in million baht |
 | `2019_2023_domestic_tourism_v2.csv` / `.parquet` | `thailand_domestic_tourism_2019_2023_ver2` | **Preferred.** Revenue as `revenue_*` in baht |
 
-* Source URL: TODO (Kaggle dataset page, "Thailand Domestic Tourism Statistics")
+* Source URL: https://www.kaggle.com/datasets/thaweewatboy/thailand-domestic-tourism-statistics
 * License: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/ . Attribution is required and changes must be indicated; all changes are made in code under `src/`, the raw files here are unmodified.
 * Downloaded: 2026-11-29
 
@@ -36,6 +36,12 @@ Ministry of Tourism and Sports (MOTS), https://www.mots.go.th, tourism statistic
 | `2025_quarterly_outbound_expenditure_by_item.xlsx` | `v2022_7ab4a622-...xlsx` | Same, by expenditure item, 2025 |
 | `2026_monthly_international_arrivals.xlsx` | `v2022_b33aa4d6-...xlsx` | International tourist arrivals by nationality, Jan to Oct 2026 (preliminary) |
 
+* Source URLs (statistics pages the workbooks were downloaded from):
+  * https://www.mots.go.th/news/category/411
+  * https://www.mots.go.th/news/category/704
+  * https://www.mots.go.th/news/category/758
+  * https://www.mots.go.th/news/category/805
+  * https://www.mots.go.th/news/category/816
 * License: TODO (check the MOTS website terms)
 
 ## Known issues found so far
