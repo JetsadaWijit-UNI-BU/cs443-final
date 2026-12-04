@@ -16,8 +16,8 @@ description: How to write and maintain the human documentation in wiki/ and keep
 
 ## Root README
 
-* `README.md` holds only a short summary of the project contents, a **Documentation** table that links every wiki page, and the license.
-* Setup steps, commands, folder tables and other detail never go in the root README; they go in a wiki page and the README links to it.
+* **Strict (owner rule):** the root `README.md` must contain everything the lecturer needs according to the project guide (`reference/project_guide_th.md`), so the lecturer can read only that file: group members, introduction and the reason for the Central focus, business questions with the question, measure and dimension table and the bus matrix, every data source with URL, download date, license and whether it is real or created, the results of all 10 steps (DQ rules, grain, star schema, SCD, reconciliation, data mart, OLAP queries, dashboard, insights and recommendations), the challenge part, limitations and future work, AI usage, how to run, the submission file list, the **Documentation** table that links every wiki page, and the license.
+* `wiki/` holds the extra detail (setup steps, commands, folder tables, presentation scripts). When a change affects anything the guide asks for, update the root README in the same branch as well as the wiki page.
 
 ## Writing a page
 

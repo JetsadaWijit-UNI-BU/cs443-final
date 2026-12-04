@@ -11,7 +11,7 @@ Read the full log in `docs/agents-log/contents/{n}/` for detail. Update this fil
 
 * **Domain:** Thai tourism and hotel occupancy (coffee domain is forbidden).
 * **Target users:** executives of the Tourism Authority of Thailand or the Thai Hotels Association.
-* **Focus:** Central Region. The warehouse loads all 77 provinces so the fact table passes 10,000 rows; other regions serve as a benchmark.
+* **Focus:** Central Region, because the owner lives in Samut Prakan (a Central Region province). The warehouse loads all 77 provinces so the fact table passes 10,000 rows; other regions serve as a benchmark.
 * **Business questions:**
   1. Which Central Region provinces earn the most tourism revenue, and which grow fastest year over year?
   2. How does seasonality affect hotel occupancy, and which months are high or low season?
