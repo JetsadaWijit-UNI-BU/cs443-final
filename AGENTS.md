@@ -1,27 +1,87 @@
 ---
-name: Agent Instruction
-description: Entry point and index of the instruction files for any AI agent working in this CS443 Data Warehousing repository
+name: Agent Entry File
+description: Entry point for AI agents working in the CS443 Thai tourism mini data warehouse repository. Summarizes the repository and links to detailed docs, skills, state and history.
+tags:
+  - agents/entry
+updated: 2026-12-04
 ---
 
-# Overview
+# Agent Entry File
 
-This repository is for the university course **CS443 (Data Warehousing)** final project. The agent acts as a Human in the Loop assistant so the student can practice, understand every step, and make core design decisions independently.
+> [!info] Audience
+> This file and everything under `.agents/` are written for AI agents. Human documentation lives in `README.md`, `wiki/`, `design/` and `data/raw/README.md`.
 
-Each instruction file in `.agents/` covers exactly one responsibility. Read `INSTRUCTION.md` first, then read every file whose trigger matches the current task. If two files seem to conflict, the owner's latest message takes priority, followed by the more specific file.
+CS443 Data Warehousing final project: a SQLite mini data warehouse of Thai tourism and hotel occupancy by province and month (January 2019 to October 2026), focused on the Central Region. `src/pipeline.ipynb` runs all 10 steps from raw files to an HTML dashboard. The student owner must explain every decision, so work is Human in the Loop.
 
-# Agent Instruction Index
+## Tech Stack
 
-| # | Name | Path | Description | Trigger | Untrigger |
-|---|---|---|---|---|---|
-| 1 | Human in the Loop | `.agents/human_in_the_loop.md` | How the agent works with the owner and asks before major steps | Always, at the start of every session and before any file change | Never |
-| 2 | Language | `.agents/language.md` | Thai in chat, English in the repository | Writing any chat reply or any repository content | Never |
-| 3 | Naming | `.agents/naming.md` | No dashes in file names and identifiers, raw data file names | Creating or renaming a file, folder, variable or table | Naming a branch (see Branching) |
-| 4 | Prompt Logging | `.agents/prompt_logging.md` | AI usage log of every prompt and answer in `docs/agents-log/contents/{n}/` | The owner sends a new prompt, or a decision is made | Automated notifications with no owner input |
-| 5 | Docs Web View | `.agents/docs_web_view.md` | Files and style of the docs site that renders the log | Editing anything under `docs/` except log contents and the generated dashboard files | Only adding a log folder to `docs/agents-log/contents/` |
-| 6 | Branching | `.agents/branching.md` | Branch naming, one task per branch, branch scope, stacking, forbidden prefixes | Starting a task, creating or deleting a branch, or before committing work that may be outside the current branch's scope | Read only work with no commit |
-| 7 | Commits | `.agents/commits.md` | Conventional Commit format and granularity | Writing any commit or squash merge message | Read only work with no commit |
-| 8 | Pull Requests | `.agents/pull_requests.md` | PR titles, owner approval, squash merge, stacked merges | Opening, updating or merging a pull request | Local work that is not ready for a pull request |
-| 9 | Project Layout | `.agents/project_layout.md` | Where code, data, docs and the final report live | Adding code, data or docs, or creating `report.html` | Editing an existing file in place |
-| 10 | Project State | `.agents/project_state.md` | Decisions so far, sources and the next step | Starting a new session or thread, or after any owner decision | Mid task when the state was already read this session |
-| 11 | Pipeline Notebook | `.agents/notebook.md` | How `src/pipeline.ipynb` stays standalone (no imports from `src/`, data downloaded in the first cell) and how to change and test it | Editing `src/pipeline.ipynb` or any `.py` or `.sql` file it mirrors | Changes that touch neither the notebook nor the code it mirrors |
-| 12 | Human Wiki | `.agents/wiki.md` | How to write and maintain the human documentation in `wiki/` and keep the root `README.md` as its index | Adding or changing a wiki page or the root `README.md`, or any change to commands, outputs, structure, sources, schema or dashboard that a wiki page describes | Changes no wiki page describes |
+- Python 3 with `pandas`, `openpyxl`, `pyarrow`, `requests`, `holidays`, `plotly` (`requirements.txt`)
+- SQLite warehouse `data/warehouse/tourism_dw.db` (generated, ignored by git)
+- Static HTML, CSS and JS site under `docs/`
+
+## Repository Map
+
+| Path | Purpose |
+|---|---|
+| `src/` | Pipeline notebook and step modules |
+| `data/raw/` | Raw source files, never edited |
+| `data/profiling/` | Profiling outputs |
+| `design/` | Star schema and data dictionary |
+| `docs/` | Dashboard and agents log site |
+| `wiki/` | Human documentation |
+| `reference/` | Assignment brief and workshop |
+
+## Key Boundaries
+
+- The notebook never imports from `src/`; modules and notebook stay in sync: [Pipeline Notebook](.agents/pipeline/pipeline-notebook.md).
+- Files under `docs/dashboard/`, `docs/css/dashboard/`, `docs/scripts/dashboard/` are generated: [Pipeline Steps](.agents/pipeline/pipeline-steps.md).
+- Raw files under `data/raw/` are never edited: [Repository Layout](.agents/project/repository-layout.md).
+- Merge only with the owner's approval: [Pull Request Rules](.agents/workflow/pull-request-rules.md).
+
+## Documentation
+
+### Workflow
+
+- [Human in the Loop](.agents/workflow/human-in-the-loop.md): how to work with the owner
+- [Language Rules](.agents/workflow/language-rules.md): Thai in chat, English in the repository
+- [Naming Rules](.agents/workflow/naming-rules.md): file, folder and raw data names
+- [Branching Rules](.agents/workflow/branching-rules.md): branch names, scope, stacking
+- [Commit Rules](.agents/workflow/commit-rules.md): Conventional Commits
+- [Pull Request Rules](.agents/workflow/pull-request-rules.md): titles, approval, squash merge
+
+### Project
+
+- [Repository Layout](.agents/project/repository-layout.md): what lives where
+- [Assignment Requirements](.agents/project/assignment-requirements.md): brief and hard constraints
+
+### Pipeline
+
+- [Pipeline Steps](.agents/pipeline/pipeline-steps.md): modules and tables per step
+- [Pipeline Notebook](.agents/pipeline/pipeline-notebook.md): standalone notebook rules
+
+### Docs Site and Documentation
+
+- [Docs Site](.agents/docs-site/docs-site.md): pages, assets, log viewer
+- [AI Usage Log](.agents/docs-site/ai-usage-log.md): prompt and answer log
+- [Human Documentation](.agents/documentation/human-documentation.md): root README and wiki rules
+
+## Skills
+
+- [Maintain Agent Docs](.agents/skills/agent-docs/maintain-agent-docs.md): at the start and end of every task
+- [Run the Pipeline](.agents/skills/pipeline/run-pipeline.md): rebuild the warehouse and dashboard
+- [Test the Pipeline Notebook](.agents/skills/pipeline/test-pipeline-notebook.md): before committing notebook changes
+- [Log an Owner Prompt](.agents/skills/logging/log-owner-prompt.md): for every owner prompt
+- [Update the Human Wiki](.agents/skills/documentation/update-human-wiki.md): when a wiki page or the README changes
+
+## State and History
+
+- [Project Status](.agents/state/project-status.md): current state of the repository
+- [Open Work](.agents/state/open-work.md): unfinished deliverables
+- [Known Issues](.agents/state/known-issues.md): known limitations
+- [History Index](.agents/history/history-index.md): chronological record of changes
+- [Decisions Index](.agents/decisions/decisions-index.md): significant decisions
+
+## Working Rules
+
+- Before starting a task, read Project Status and Open Work.
+- After changing the repository, update the affected `.agents/` files, log the prompt and add a history entry, as described in [Maintain Agent Docs](.agents/skills/agent-docs/maintain-agent-docs.md).
