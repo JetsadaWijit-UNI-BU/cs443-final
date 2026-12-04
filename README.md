@@ -8,9 +8,11 @@ Numbers below are from the pipeline build of 4 December 2026.
 
 ## Group members
 
+This project was done by one person.
+
 | Name | Student ID | Section | Responsibilities |
 |---|---|---|---|
-| TODO | TODO | TODO | TODO |
+| Jetsada Wijit | 1640705339 | 427B | Everything: business questions, data collection, pipeline, warehouse design, dashboard, report and presentation |
 
 ## 1. Introduction
 
